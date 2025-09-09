@@ -144,7 +144,7 @@ void ToAbsPathInput(node::Input& input, const std::filesystem::path& parent) {
 
   std::filesystem::path p{input.Value<std::string>()};
 
-  if (p.is_absolute()) return;
+  if (p.empty() || p.is_absolute()) return;
 
   input.value = std::filesystem::weakly_canonical(parent / p).string();
 }
