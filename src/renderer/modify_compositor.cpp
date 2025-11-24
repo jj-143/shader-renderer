@@ -10,7 +10,7 @@ std::shared_ptr<renderer::Compositor> BuildCompositor(
     project::ProjectInfo info) {
   auto compositor = Compositor::Create();
 
-  for (const auto &nodeInfo : info.nodes) {
+  for (const auto& nodeInfo : info.nodes) {
     if (auto node = node::registry::CreateNode(nodeInfo); node) {
       node->compositor = compositor;
       compositor->nodes.emplace_back(node);
@@ -20,7 +20,7 @@ std::shared_ptr<renderer::Compositor> BuildCompositor(
   return compositor;
 }
 
-bool AddNode(const std::string &name, Compositor &compositor) {
+bool AddNode(const std::string& name, Compositor& compositor) {
   auto entry = node::registry::GetNodeEntry(name);
 
   if (!entry) {
@@ -30,10 +30,10 @@ bool AddNode(const std::string &name, Compositor &compositor) {
 
   auto node = node::registry::CreateNode(name);
   node->initialized = false;
+  node->compositor = compositor.GetShared();
 
   node->Init();
   node->SetSize(compositor.width, compositor.height);
-  node->compositor = compositor.GetShared();
 
   compositor.nodes.push_back(node);
   compositor.needValidation = true;
@@ -41,7 +41,7 @@ bool AddNode(const std::string &name, Compositor &compositor) {
   return true;
 }
 
-bool RemoveNode(node::Node &target, Compositor &compositor) {
+bool RemoveNode(node::Node& target, Compositor& compositor) {
   target.toRemove = true;
   compositor.needValidation = true;
   return true;
