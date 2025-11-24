@@ -16,6 +16,7 @@ class Camera {
   glm::vec3 right{};
   glm::vec3 up{};
   glm::mat4 view{};
+  glm::mat4 projection{};
 
   glm::vec3 globalUp{0, 0, 1};
 
@@ -24,12 +25,20 @@ class Camera {
   inline bool IsWalkMode() { return mode == Mode::Walk; }
   inline bool IsNormalMode() { return mode == Mode::Normal; }
 
+  void SetAspectRatio(float aspect);
+
+  void SetFov(float fov);
+
   /// Reset position & rotation to default values
   void Reset();
 
-  void Update();
+  void UpdateTransform();
 
   Mode mode = Mode::Normal;
 
  private:
+  float fov = 70.f;
+  float aspect = 1.0f;
+
+  void UpdateLens();
 };

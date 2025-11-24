@@ -214,6 +214,7 @@ void RenderTask(task::Task& task, bool animation) {
       .shaderManager = *app.shaderManager,
       .compositor = app.renderer.GetCompositor(),
       .uniforms = app.renderer.ctx->uniforms,
+      .camera = app.renderer.camera,
       .width = output.width,
       .height = output.height,
   };

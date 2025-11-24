@@ -39,6 +39,8 @@ std::optional<std::vector<error::Error>> FileRenderer::Setup(
   if (errors.size()) return errors;
 
   renderer.ctx->uniforms = params.uniforms;
+  camera = params.camera;
+  camera.SetAspectRatio((float)params.width / params.height);
 
   data = std::make_unique<GLubyte[]>(params.width * params.height * 4);
   output = {.width = params.width, .height = params.height};
@@ -48,6 +50,8 @@ std::optional<std::vector<error::Error>> FileRenderer::Setup(
 
 void FileRenderer::Render(float iTime) {
   renderer.ctx->uniforms["iTime"].value = iTime;
+  renderer.ctx->uniforms["view"].value = camera.view;
+  renderer.ctx->uniforms["projection"].value = camera.projection;
   renderer.ctx->rendered = false;
   renderer.Render();
   glBindTexture(GL_TEXTURE_2D, renderer.renderTexture);

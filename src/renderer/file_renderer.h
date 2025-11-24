@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "app.h"
+#include "camera.h"
 #include "compositor.h"
 #include "error.h"
 #include "gl.h"
@@ -17,6 +18,7 @@ struct FileRendererParams {
   ShaderManager& shaderManager;
   renderer::Compositor& compositor;
   std::unordered_map<std::string, node::Input>& uniforms;
+  Camera& camera;
   int width;
   int height;
 };
@@ -24,6 +26,7 @@ struct FileRendererParams {
 class FileRenderer {
  public:
   renderer::Renderer renderer;
+  Camera camera;
 
   std::optional<std::vector<error::Error>> Setup(
       const FileRendererParams params, GLFWwindow& renderWindow);

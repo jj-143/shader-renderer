@@ -17,6 +17,7 @@ void ContextManager::Update() {
   // Sync global uniform values
   ctx.uniforms["iTime"].value = timeline.iTime;
   ctx.uniforms["view"].value = ctx.camera->view;
+  ctx.uniforms["projection"].value = ctx.camera->projection;
 }
 
 void ContextManager::Validate() {

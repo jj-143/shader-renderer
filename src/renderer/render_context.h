@@ -29,6 +29,7 @@ struct Context {
   std::unordered_map<std::string, node::Input> uniforms = {
       {"iTime", node::Input{node::InputType::Float, "iTime"}},
       {"view", node::Input{node::InputType::Mat4, "view"}},
+      {"projection", node::Input{node::InputType::Mat4, "projection"}},
   };
 
   Context(std::shared_ptr<Compositor> c, ShaderManager& s, Camera* cam)

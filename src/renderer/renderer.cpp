@@ -30,6 +30,7 @@ void Renderer::SetSize(int width, int height) {
   this->height = height;
 
   compositor->SetSize(width, height);
+  camera.SetAspectRatio((float)width / height);
 
   if (ctx) {
     ctx->forceRender = true;

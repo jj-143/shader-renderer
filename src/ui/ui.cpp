@@ -172,7 +172,7 @@ void UI::UpdateCameraControl() {
     rotation.z += 360;
   }
 
-  camera->Update();
+  camera->UpdateTransform();
 
   overlay::stat::Log(std::format("Position: ({:.1f}, {:.1f}, {:.1f})",
                                  position.x, position.y, position.z));
