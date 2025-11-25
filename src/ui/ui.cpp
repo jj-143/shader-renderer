@@ -69,10 +69,7 @@ bool UI::NewFrame() {
   overlay::stat::Clear();
   overlay::stat::Log(std::format("t: {:.1f}", timeline.iTime));
 
-  if (camera->IsWalkMode()) {
-    ImGui::SetMouseCursor(ImGuiMouseCursor_None);
-    UpdateCameraControl();
-  }
+  UpdateCameraControl();
 
   return true;
 }
@@ -126,6 +123,12 @@ void UI::MaximizeViewport(bool set) {
 }
 
 void UI::UpdateCameraControl() {
+  if (!camera->IsWalkMode()) return;
+
+  if (!glfwGetWindowAttrib(window, GLFW_FOCUSED)) return;
+
+  ImGui::SetMouseCursor(ImGuiMouseCursor_None);
+
   auto& rotation = camera->rotation;
   auto& position = camera->position;
 
