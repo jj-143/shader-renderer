@@ -6,9 +6,10 @@
 
 namespace node {
 
-enum class InputType { File, Float, Mat4, Color4 };
+enum class InputType { File, Float, Mat4, Color4, Vec3 };
 
-using InputValue = std::variant<std::string, float, glm::mat4, glm::vec4>;
+using InputValue =
+    std::variant<std::string, float, glm::mat4, glm::vec4, glm::vec3>;
 
 class Input {
  public:

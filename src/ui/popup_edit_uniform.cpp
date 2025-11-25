@@ -14,9 +14,10 @@ namespace {
 
 using UniformOption = std::pair<const char*, node::InputType>;
 
-auto UNIFORM_OPTIONS = std::array<UniformOption, 2>{
+auto UNIFORM_OPTIONS = std::array<UniformOption, 3>{
     UniformOption{"float", node::InputType::Float},
     UniformOption{"vec4 (Color)", node::InputType::Color4},
+    UniformOption{"vec3 (float)", node::InputType::Vec3},
 };
 
 struct EditUniformState {

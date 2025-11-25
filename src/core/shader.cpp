@@ -26,5 +26,8 @@ void UploadUniform(Shader& shader, node::Input& uniform) {
     case node::InputType::Color4:
       glUniform4fv(location, 1, (float*)&(uniform.Value<glm::vec4>()));
       break;
+    case node::InputType::Vec3:
+      glUniform3fv(location, 1, (float*)&(uniform.Value<glm::vec3>()));
+      break;
   }
 }

@@ -41,6 +41,9 @@ void from_json(const json& j, Input& input) {
     case InputType::Color4:
       input.value = j.at("value").template get<glm::vec4>();
       break;
+    case InputType::Vec3:
+      input.value = j.at("value").template get<glm::vec3>();
+      break;
     default:
       break;
   }
@@ -61,6 +64,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(InputType, {
                                             {InputType::Float, "float"},
                                             {InputType::Mat4, "mat4"},
                                             {InputType::Color4, "color4"},
+                                            {InputType::Vec3, "vec3"},
                                         })
 
 }  // namespace node

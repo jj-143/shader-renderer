@@ -21,6 +21,9 @@ Input::Input(InputType type, std::string name) : type(type), name(name) {
     case InputType::Color4:
       value = glm::vec4{.80, .80, .80, 1};
       break;
+    case InputType::Vec3:
+      value = glm::vec3{};
+      break;
   }
 }
 
