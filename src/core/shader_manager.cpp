@@ -67,24 +67,47 @@ void ShaderManager::DeleteShader(Shader& sp) {
 
 bool ShaderManager::HasCompileErrors() { return compileErrors.size(); }
 
-std::shared_ptr<Shader> ShaderManager::GetShader(std::string path,
-                                                 ShaderType type) {
-  if (path.empty()) return nullptr;
+std::shared_ptr<Shader> ShaderManager::GetComputeShader(
+    const std::string& path) {
+  if (path.empty()) {
+    // TODO: 'empty path' error, although the user should have prevented this.
+    return nullptr;
+  }
 
   Key id = path;
 
-  if (auto cached = GetShaderFromCache(id); cached) {
-    return cached;
+  if (auto cached = GetShaderFromCache(id)) return cached;
+
+  if (!std::filesystem::exists(path)) {
+    // TODO: 'not exist' Error
+    return nullptr;
   }
 
-  if (auto shader = CreateShader(path, id, type); shader) {
-    Watch(*shader);
-    cache[id] = shader;
-    needRefresh = true;
-    return shader;
+  auto shader = CreateComputeShader(path);
+  RegisterShader(id, shader);
+
+  return shader;
+}
+
+std::shared_ptr<Shader> ShaderManager::GetFragShader(const std::string& path) {
+  if (path.empty()) {
+    // TODO: 'empty path' error, although the user should have prevented this.
+    return nullptr;
   }
 
-  return nullptr;
+  Key id = path;
+
+  if (auto cached = GetShaderFromCache(id)) return cached;
+
+  if (!std::filesystem::exists(path)) {
+    // TODO: 'not exist' Error
+    return nullptr;
+  }
+
+  auto shader = CreateFragShader(path);
+  RegisterShader(id, shader);
+
+  return shader;
 }
 
 void ShaderManager::Refresh(std::vector<error::Error>& reports) {
@@ -109,24 +132,34 @@ void ShaderManager::Refresh(std::vector<error::Error>& reports) {
   needRefresh = false;
 }
 
-std::shared_ptr<Shader> ShaderManager::CreateShader(const std::string& path,
-                                                    const std::string& id,
-                                                    ShaderType type) {
-  if (path.empty() || !std::filesystem::exists(path)) return nullptr;
-
+std::shared_ptr<Shader> ShaderManager::CreateComputeShader(
+    const std::string& path) {
   std::shared_ptr<Shader> shader(new Shader(), ShaderDeleter{weak_from_this()});
-
-  shader->id = id;
+  shader->type = ShaderType::ComputeShader;
   shader->path = path;
-  shader->type = type;
-  shader->isDirty = true;
+  return shader;
+}
 
+std::shared_ptr<Shader> ShaderManager::CreateFragShader(
+    const std::string& path) {
+  std::shared_ptr<Shader> shader(new Shader(), ShaderDeleter{weak_from_this()});
+  shader->type = ShaderType::FragShader;
+  shader->path = path;
   return shader;
 }
 
 std::shared_ptr<Shader> ShaderManager::GetShaderFromCache(const Key& path) {
   if (cache.contains(path)) return cache[path].lock();
   return nullptr;
+}
+
+void ShaderManager::RegisterShader(const std::string& id,
+                                   std::shared_ptr<Shader> shader) {
+  shader->id = id;
+  shader->isDirty = true;
+  Watch(*shader);
+  cache[id] = shader;
+  needRefresh = true;
 }
 
 void ShaderManager::Watch(Shader& shader) {

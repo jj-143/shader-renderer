@@ -82,7 +82,7 @@ class FragShaderNode : public ShaderNode {
   void Validate(renderer::Context& ctx) override {
     auto& shaderPath = GetInput("Path")->Value<std::string>();
 
-    shader = ctx.shaderManager.GetShader(shaderPath, ShaderType::FragShader);
+    shader = ctx.shaderManager.GetFragShader(shaderPath);
 
     if (!shader) {
       isValid = false;

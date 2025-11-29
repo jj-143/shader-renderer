@@ -72,7 +72,7 @@ class ComputeShaderNode : public ShaderNode {
   void Validate(renderer::Context& ctx) override {
     auto& shaderPath = GetInput("Path")->Value<std::string>();
 
-    shader = ctx.shaderManager.GetShader(shaderPath, ShaderType::ComputeShader);
+    shader = ctx.shaderManager.GetComputeShader(shaderPath);
 
     if (!shader) {
       isValid = false;

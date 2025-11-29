@@ -22,7 +22,9 @@ class ShaderManager : public std::enable_shared_from_this<ShaderManager> {
 
   bool HasCompileErrors();
 
-  std::shared_ptr<Shader> GetShader(std::string path, ShaderType type);
+  std::shared_ptr<Shader> GetComputeShader(const std::string& path);
+
+  std::shared_ptr<Shader> GetFragShader(const std::string& path);
 
   void Refresh(std::vector<error::Error>& reports);
 
@@ -34,10 +36,16 @@ class ShaderManager : public std::enable_shared_from_this<ShaderManager> {
 
   ShaderManager() = default;
 
-  std::shared_ptr<Shader> CreateShader(const std::string& path,
-                                       const std::string& id, ShaderType type);
+  std::shared_ptr<Shader> CreateComputeShader(const std::string& path);
+
+  std::shared_ptr<Shader> CreateFragShader(const std::string& path);
 
   std::shared_ptr<Shader> GetShaderFromCache(const Key& path);
+
+  /**
+   * Post-creation setup for a new shader created with `Create*Shader()`.
+   */
+  void RegisterShader(const std::string& id, std::shared_ptr<Shader> shader);
 
   void Watch(Shader& shader);
 };
