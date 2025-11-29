@@ -18,6 +18,8 @@ class ShaderManager : public std::enable_shared_from_this<ShaderManager> {
 
   static std::shared_ptr<ShaderManager> Create();
 
+  void DeleteShader(Shader& sp);
+
   bool HasCompileErrors();
 
   std::shared_ptr<Shader> GetShader(std::string path, ShaderType type);
@@ -34,8 +36,6 @@ class ShaderManager : public std::enable_shared_from_this<ShaderManager> {
 
   std::shared_ptr<Shader> CreateShader(const std::string& path,
                                        const std::string& id, ShaderType type);
-
-  void DeleteShader(Shader& sp);
 
   std::shared_ptr<Shader> GetShaderFromCache(const Key& path);
 

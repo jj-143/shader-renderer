@@ -7,6 +7,18 @@
 
 namespace {
 
+struct ShaderDeleter {
+  std::weak_ptr<ShaderManager> weakManager;
+  ShaderDeleter(std::weak_ptr<ShaderManager> manager) : weakManager(manager) {}
+
+  void operator()(Shader* sp) {
+    if (auto manager = weakManager.lock()) {
+      manager->DeleteShader(*sp);
+    }
+    delete sp;
+  }
+};
+
 void CompileShader(Shader& shader) {
   shader.isDirty = false;
 
@@ -45,6 +57,12 @@ void CompileShader(Shader& shader) {
 
 std::shared_ptr<ShaderManager> ShaderManager::Create() {
   return std::shared_ptr<ShaderManager>(new ShaderManager());
+}
+
+void ShaderManager::DeleteShader(Shader& sp) {
+  watchers.erase(sp.id);
+  cache.erase(sp.id);
+  DeleteProgram(sp.program);
 }
 
 bool ShaderManager::HasCompileErrors() { return compileErrors.size(); }
@@ -96,14 +114,7 @@ std::shared_ptr<Shader> ShaderManager::CreateShader(const std::string& path,
                                                     ShaderType type) {
   if (path.empty() || !std::filesystem::exists(path)) return nullptr;
 
-  auto deleter = [weakSelf = weak_from_this()](Shader* ptr) {
-    if (auto self = weakSelf.lock()) {
-      self->DeleteShader(*ptr);
-    }
-    delete ptr;
-  };
-
-  std::shared_ptr<Shader> shader(new Shader(), deleter);
+  std::shared_ptr<Shader> shader(new Shader(), ShaderDeleter{weak_from_this()});
 
   shader->id = id;
   shader->path = path;
@@ -111,12 +122,6 @@ std::shared_ptr<Shader> ShaderManager::CreateShader(const std::string& path,
   shader->isDirty = true;
 
   return shader;
-}
-
-void ShaderManager::DeleteShader(Shader& sp) {
-  watchers.erase(sp.id);
-  cache.erase(sp.id);
-  DeleteProgram(sp.program);
 }
 
 std::shared_ptr<Shader> ShaderManager::GetShaderFromCache(const Key& path) {
