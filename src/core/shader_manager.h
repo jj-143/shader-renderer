@@ -33,7 +33,7 @@ class ShaderManager : public std::enable_shared_from_this<ShaderManager> {
 
  private:
   std::unordered_map<Key, std::weak_ptr<Shader>> cache;
-  std::unordered_map<Key, std::unique_ptr<FileWatch>> watchers;
+  std::unordered_map<Key, std::vector<std::unique_ptr<FileWatch>>> watcherMap;
 
   std::vector<error::Error> compileErrors;
 

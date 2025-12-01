@@ -61,7 +61,7 @@ std::shared_ptr<ShaderManager> ShaderManager::Create() {
 }
 
 void ShaderManager::DeleteShader(Shader& sp) {
-  watchers.erase(sp.id);
+  watcherMap.erase(sp.id);
   cache.erase(sp.id);
   DeleteProgram(sp.program);
 }
@@ -194,5 +194,11 @@ void ShaderManager::Watch(Shader& shader) {
     shader.lastModified = now;
   };
 
-  watchers[shader.id] = std::make_unique<FileWatch>(shader.path, callback);
+  auto& watchers = watcherMap[shader.id];
+
+  watchers.push_back(std::make_unique<FileWatch>(shader.path, callback));
+
+  if (!shader.vertPath.empty()) {
+    watchers.push_back(std::make_unique<FileWatch>(shader.vertPath, callback));
+  }
 }
