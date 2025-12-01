@@ -22,9 +22,16 @@ struct NodeInfo {
   std::vector<Input> inputs;
   std::vector<Input> uniforms;
 
-  // states
+  /**
+   * Whether to be included in the Compositor execution graph.
+   */
   bool active = true;
-  bool initialized = true;
+
+  /**
+   * Whether to be included in the Compositor execution & validation graph.
+   * Not persisted, evaluated at runtime.
+   */
+  bool configured = false;
 
   Input* GetInput(const std::string& name);
 
@@ -55,6 +62,9 @@ class Node : public NodeInfo {
   void OnActiveChanged();
 
   void OnUniformChanged();
+
+  /// Evaluate if the Node is `configured`
+  void Configure();
 
   /**
    * Acknowlege use of shaders in a Node.

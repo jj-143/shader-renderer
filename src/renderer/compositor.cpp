@@ -38,11 +38,17 @@ void Compositor::Init() {
   }
 }
 
+void Compositor::Configure() {
+  for (auto node : nodes) {
+    node->Configure();
+  }
+}
+
 void Compositor::Execute(Context& ctx) {
   GLuint lastOutput = 0;
 
   for (auto node : nodes) {
-    if (!node->initialized || !node->active) continue;
+    if (!node->configured || !node->active) continue;
 
     node->input = lastOutput;
 
@@ -63,7 +69,7 @@ void Compositor::Validate(Context& ctx, std::vector<error::Error>& errors) {
       nodes, [](std::shared_ptr<node::Node> node) { return node->toRemove; });
 
   for (auto node : nodes) {
-    if (!node->initialized || !node->active) continue;
+    if (!node->configured || !node->active) continue;
 
     node->Validate(ctx);
     node->UpdateUniformLocations();

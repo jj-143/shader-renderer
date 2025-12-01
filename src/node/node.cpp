@@ -26,6 +26,12 @@ Input* NodeInfo::GetUniform(const std::string& name) {
   return nullptr;
 }
 
+void Node::Configure() {
+  if (configured) return;
+
+  configured = true;
+}
+
 void Node::RegisterShaders(std::vector<std::shared_ptr<Shader>> shaders) {
   this->shaders = shaders;
 }
@@ -45,9 +51,7 @@ void Node::UseShader(renderer::Context& ctx, std::shared_ptr<Shader> shader) {
 void Node::OnInputChange(Input& input, const InputValue& value) {
   input.value = value;
 
-  // NOTE: If there's other inputs that allows "lazy initialized", such as file
-  // input, it should also check the rest
-  initialized = true;
+  Configure();
 
   MarkForValidation();
 }

@@ -33,6 +33,8 @@ class Compositor : public std::enable_shared_from_this<Compositor> {
 
   void Init();
 
+  void Configure();
+
   void Execute(Context &ctx);
 
   void Validate(Context &ctx, std::vector<error::Error> &errors);

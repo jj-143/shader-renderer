@@ -42,7 +42,6 @@ void CopyNodeInfo(NodeInfo& dst, const NodeInfo& src) {
   }
 
   dst.active = src.active;
-  dst.initialized = src.initialized;
 }
 
 }  // namespace

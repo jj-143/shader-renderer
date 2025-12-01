@@ -2,7 +2,6 @@
   "nodes": [
     {
       "active": true,
-      "initialized": true,
       "inputs": [
         {
           "name": "Path",
@@ -42,7 +41,6 @@
     },
     {
       "active": true,
-      "initialized": true,
       "inputs": [
         {
           "name": "Path",

@@ -71,6 +71,7 @@ bool LoadProjectInfo(const ProjectInfo& info) {
   app.renderer.CopyCompositor(renderer::BuildCompositor(info));
 
   // Reset
+  app.renderer.GetCompositor().Configure();
   app.renderer.GetCompositor().needValidation = true;
   app.contextManager->firstValidation = true;
   app.timeline.Stop();

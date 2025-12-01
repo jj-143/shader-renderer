@@ -29,10 +29,10 @@ bool AddNode(const std::string& name, Compositor& compositor) {
   }
 
   auto node = node::registry::CreateNode(name);
-  node->initialized = false;
   node->compositor = compositor.GetShared();
 
   node->Init();
+  node->Configure();
   node->SetSize(compositor.width, compositor.height);
 
   compositor.nodes.push_back(node);
