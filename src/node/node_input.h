@@ -14,9 +14,10 @@ using InputValue =
 class Input {
  public:
   InputType type;
-  InputValue value;
   std::string name;
   bool required = false;
+
+  InputValue value;
 
   Input();
   Input(InputType type, std::string name, bool required = false);

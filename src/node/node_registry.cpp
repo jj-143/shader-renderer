@@ -12,9 +12,6 @@ using namespace node::registry;
 std::unordered_map<std::string, NodeEntry> entries;
 
 /**
- * If dst Node has an input with the same name, copies it.
- * Otherwise, add.
- *
  * In case dst is Spec and src is from a project file, the runtime will run with
  * Spec data so input only on the src does nothing
  */
@@ -23,10 +20,18 @@ void CopyNodeInfo(NodeInfo& dst, const NodeInfo& src) {
     dst.label = src.label;
   }
 
-  // Input
+  /**
+   * Input:
+   *
+   * If dst has an input with the same name, restore it by copying only `value`
+   * (the only user-editable property).
+   * Or, copy those that are persisted on saving.
+   *
+   * Otherwise, add it as-is.
+   */
   for (auto& srcInput : src.inputs) {
     if (auto dstInput = dst.GetInput(srcInput.name)) {
-      *dstInput = srcInput;
+      dstInput->value = srcInput.value;
     } else {
       dst.inputs.emplace_back(srcInput);
     }
