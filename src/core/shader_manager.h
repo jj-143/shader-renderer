@@ -26,6 +26,9 @@ class ShaderManager : public std::enable_shared_from_this<ShaderManager> {
 
   std::shared_ptr<Shader> GetFragShader(const std::string& path);
 
+  std::shared_ptr<Shader> GetVertFragShader(const std::string& vertPath,
+                                            const std::string& fragPath);
+
   void Refresh(std::vector<error::Error>& reports);
 
  private:
@@ -38,7 +41,8 @@ class ShaderManager : public std::enable_shared_from_this<ShaderManager> {
 
   std::shared_ptr<Shader> CreateComputeShader(const std::string& path);
 
-  std::shared_ptr<Shader> CreateFragShader(const std::string& path);
+  std::shared_ptr<Shader> CreateVertFragShader(const std::string& vertPath,
+                                               const std::string& fragPath);
 
   std::shared_ptr<Shader> GetShaderFromCache(const Key& path);
 

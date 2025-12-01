@@ -105,11 +105,11 @@ ShaderCompileResult MakeModule(const std::string& filepath, GLuint moduleType) {
   return ShaderCompileResult{.isSuccess = true, .program = shaderModule};
 }
 
-ShaderCompileResult MakeShader(const std::string& vertexFilepath,
-                               const std::string& fragmentFilepath) {
+ShaderCompileResult MakeVertFragShader(const std::string& vertPath,
+                                       const std::string& fragPath) {
   std::vector<GLuint> modules;
-  auto vertResult = MakeModule(vertexFilepath, GL_VERTEX_SHADER);
-  auto fragResult = MakeModule(fragmentFilepath, GL_FRAGMENT_SHADER);
+  auto vertResult = MakeModule(vertPath, GL_VERTEX_SHADER);
+  auto fragResult = MakeModule(fragPath, GL_FRAGMENT_SHADER);
 
   if (!vertResult.isSuccess) return vertResult;
   if (!fragResult.isSuccess) return fragResult;
@@ -170,10 +170,6 @@ ShaderCompileResult MakeComputeShader(const std::string& filepath) {
   result.isSuccess = true;
   result.program = shader;
   return result;
-}
-
-ShaderCompileResult MakeFragShader(const std::string& filepath) {
-  return MakeShader(global::FULL_SCREEN_VERT.path, filepath);
 }
 
 void DeleteProgram(GLuint program) { glDeleteProgram(program); }

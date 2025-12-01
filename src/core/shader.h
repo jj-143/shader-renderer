@@ -16,13 +16,14 @@ class Input;
 
 enum class ShaderType {
   ComputeShader,
-  FragShader,
+  VertFragShader,
 };
 
 struct Shader {
  public:
   std::string id;
   std::string path;
+  std::string vertPath;
   GLuint program;
   ShaderType type;
 

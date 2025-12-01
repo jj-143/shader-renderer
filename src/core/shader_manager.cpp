@@ -2,6 +2,7 @@
 
 #include <filesystem>
 
+#include "global.h"
 #include "logger.h"
 #include "shader_loader.h"
 
@@ -28,8 +29,8 @@ void CompileShader(Shader& shader) {
     case ShaderType::ComputeShader:
       result = MakeComputeShader(shader.path);
       break;
-    case ShaderType::FragShader:
-      result = MakeFragShader(shader.path);
+    case ShaderType::VertFragShader:
+      result = MakeVertFragShader(shader.vertPath, shader.path);
       break;
     default:
       result = {
@@ -90,21 +91,31 @@ std::shared_ptr<Shader> ShaderManager::GetComputeShader(
 }
 
 std::shared_ptr<Shader> ShaderManager::GetFragShader(const std::string& path) {
-  if (path.empty()) {
+  return GetVertFragShader(global::FULL_SCREEN_VERT.path, path);
+}
+
+std::shared_ptr<Shader> ShaderManager::GetVertFragShader(
+    const std::string& vertPath, const std::string& fragPath) {
+  if (vertPath.empty() || fragPath.empty()) {
     // TODO: 'empty path' error, although the user should have prevented this.
     return nullptr;
   }
 
-  Key id = path;
+  Key id = std::format("{}_{}", vertPath, fragPath);
 
   if (auto cached = GetShaderFromCache(id)) return cached;
 
-  if (!std::filesystem::exists(path)) {
+  if (!std::filesystem::exists(vertPath)) {
     // TODO: 'not exist' Error
     return nullptr;
   }
 
-  auto shader = CreateFragShader(path);
+  if (!std::filesystem::exists(fragPath)) {
+    // TODO: 'not exist' Error
+    return nullptr;
+  }
+
+  auto shader = CreateVertFragShader(vertPath, fragPath);
   RegisterShader(id, shader);
 
   return shader;
@@ -140,11 +151,12 @@ std::shared_ptr<Shader> ShaderManager::CreateComputeShader(
   return shader;
 }
 
-std::shared_ptr<Shader> ShaderManager::CreateFragShader(
-    const std::string& path) {
+std::shared_ptr<Shader> ShaderManager::CreateVertFragShader(
+    const std::string& vertPath, const std::string& fragPath) {
   std::shared_ptr<Shader> shader(new Shader(), ShaderDeleter{weak_from_this()});
-  shader->type = ShaderType::FragShader;
-  shader->path = path;
+  shader->type = ShaderType::VertFragShader;
+  shader->path = fragPath;
+  shader->vertPath = vertPath;
   return shader;
 }
 
