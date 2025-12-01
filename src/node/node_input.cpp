@@ -4,10 +4,11 @@ namespace node {
 
 Input::Input() : Input(InputType::Float, "") {}
 
-Input::Input(InputType type, std::string name, InputValue value)
-    : type(type), value(value), name(name) {}
+Input::Input(InputType type, std::string name, InputValue value, bool required)
+    : type(type), value(value), name(name), required(required) {}
 
-Input::Input(InputType type, std::string name) : type(type), name(name) {
+Input::Input(InputType type, std::string name, bool required)
+    : type(type), name(name), required(required) {
   switch (type) {
     case InputType::Float:
       value = 0.0f;
@@ -25,6 +26,13 @@ Input::Input(InputType type, std::string name) : type(type), name(name) {
       value = glm::vec3{};
       break;
   }
+}
+
+bool Input::HasValue() {
+  /// NOTE: Currently, only InputType::File allows empty value (empty string).
+  if (type != InputType::File) return true;
+
+  return !Value<std::string>().empty();
 }
 
 }  // namespace node

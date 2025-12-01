@@ -29,7 +29,16 @@ Input* NodeInfo::GetUniform(const std::string& name) {
 void Node::Configure() {
   if (configured) return;
 
-  configured = true;
+  bool inputsConfigured = true;
+
+  // `required` inputs should have values.
+  for (auto& input : inputs) {
+    inputsConfigured &= (!input.required || input.HasValue());
+  }
+
+  if (inputsConfigured) {
+    configured = true;
+  }
 }
 
 void Node::RegisterShaders(std::vector<std::shared_ptr<Shader>> shaders) {

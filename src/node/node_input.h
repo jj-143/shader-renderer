@@ -16,10 +16,18 @@ class Input {
   InputType type;
   InputValue value;
   std::string name;
+  bool required = false;
 
   Input();
-  Input(InputType type, std::string name);
-  Input(InputType type, std::string name, InputValue value);
+  Input(InputType type, std::string name, bool required = false);
+  Input(InputType type, std::string name, InputValue value,
+        bool required = false);
+
+  /**
+   * Whether the input has value for InputTypes allowing empty value.
+   * Returns true for other InputTypes
+   */
+  bool HasValue();
 
   template <typename T>
   T& Value() {
