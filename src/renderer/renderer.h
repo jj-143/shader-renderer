@@ -22,6 +22,7 @@ class Renderer {
   Compositor& GetCompositor();
 
   void Init(int width, int height);
+  void Destroy();
   void InitContext(ShaderManager& shaderManager);
   void CopyCompositor(std::shared_ptr<Compositor> target);
   void Render();

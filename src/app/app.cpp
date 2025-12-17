@@ -63,6 +63,7 @@ void App::Run() {
     ui.Render();
   }
 
+  renderer.Destroy();
   ui.Terminate();
 }
 

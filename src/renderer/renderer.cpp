@@ -6,6 +6,11 @@ Compositor& Renderer::GetCompositor() { return *compositor; }
 
 void Renderer::Init(int w, int h) { SetSize(w, h); }
 
+void Renderer::Destroy() {
+  compositor.reset();
+  ctx.reset();
+}
+
 void Renderer::InitContext(ShaderManager& shaderManager) {
   ctx = std::make_shared<Context>(compositor, shaderManager, &camera);
 }

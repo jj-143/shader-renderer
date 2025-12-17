@@ -250,6 +250,7 @@ void RenderTask(task::Task& task, bool animation) {
     task.progress = (i + 1.f) / (nFrames);
   }
 
+  fileRenderer.renderer.Destroy();
   app.ui.DestroyRenderWindow();
 
   if (writeErrors > 0) {

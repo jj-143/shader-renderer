@@ -7,7 +7,8 @@
 namespace renderer {
 
 std::shared_ptr<Compositor> Compositor::Create() {
-  return std::shared_ptr<Compositor>(new Compositor());
+  auto deleter = [](Compositor* ptr) { delete ptr; };
+  return std::shared_ptr<Compositor>(new Compositor(), deleter);
 }
 
 std::vector<std::shared_ptr<node::ShaderNode>> Compositor::GetNodes() {
