@@ -1,6 +1,7 @@
 #include <memory>
 
 #include "gl.h"
+#include "gl_handle.h"
 #include "node_registry.h"
 #include "render_context.h"
 #include "shader.h"
@@ -33,32 +34,36 @@ class FragShaderNode : public ShaderNode {
   const NodeInfo& GetSpec() const override { return Spec; }
 
   void Init() override {
+    colorbuffer = std::make_shared<TextureHandle>();
+    framebuffer = std::make_shared<FramebufferHandle>();
+
+    colorbuffer->Init();
+    framebuffer->Init();
+
     // Colorbuffer
-    glGenTextures(1, &colorbuffer);
-    glBindTexture(GL_TEXTURE_2D, colorbuffer);
+    glBindTexture(GL_TEXTURE_2D, *colorbuffer);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
     // FBO
-    glGenFramebuffers(1, &framebuffer);
-    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+    glBindFramebuffer(GL_FRAMEBUFFER, *framebuffer);
     glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D,
-                           colorbuffer, 0);
+                           *colorbuffer, 0);
 
-    output = colorbuffer;
+    output = *colorbuffer;
   }
 
   void Execute(renderer::Context& ctx) override {
     if (!isValid) return;
 
-    glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);
+    glBindFramebuffer(GL_FRAMEBUFFER, *framebuffer);
     glViewport(0, 0, width, height);
     glDisable(GL_DEPTH_TEST);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    glBindImageTexture(0, colorbuffer, 0, GL_FALSE, 0, GL_WRITE_ONLY,
+    glBindImageTexture(0, *colorbuffer, 0, GL_FALSE, 0, GL_WRITE_ONLY,
                        GL_RGBA32F);
 
     UseShader(ctx, shader);
@@ -74,7 +79,7 @@ class FragShaderNode : public ShaderNode {
   void SetSize(int width, int height) override {
     this->width = width;
     this->height = height;
-    glBindTexture(GL_TEXTURE_2D, colorbuffer);
+    glBindTexture(GL_TEXTURE_2D, *colorbuffer);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32F, width, height, 0, GL_RGBA,
                  GL_FLOAT, NULL);
   }
@@ -97,8 +102,8 @@ class FragShaderNode : public ShaderNode {
   }
 
  private:
-  GLuint framebuffer;
-  GLuint colorbuffer;
+  std::shared_ptr<FramebufferHandle> framebuffer;
+  std::shared_ptr<TextureHandle> colorbuffer;
   std::shared_ptr<Shader> shader;
 
   GLuint tDiffuseLocation;

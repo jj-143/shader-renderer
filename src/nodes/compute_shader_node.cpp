@@ -1,6 +1,7 @@
 #include <memory>
 
 #include "gl.h"
+#include "gl_handle.h"
 #include "node_registry.h"
 #include "render_context.h"
 #include "shader.h"
@@ -33,20 +34,22 @@ class ComputeShaderNode : public ShaderNode {
   const NodeInfo& GetSpec() const override { return Spec; }
 
   void Init() override {
-    glGenTextures(1, &colorbuffer);
-    glBindTexture(GL_TEXTURE_2D, colorbuffer);
+    colorbuffer = std::make_shared<TextureHandle>();
+    colorbuffer->Init();
+
+    glBindTexture(GL_TEXTURE_2D, *colorbuffer);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-    output = colorbuffer;
+    output = *colorbuffer;
   }
 
   void Execute(renderer::Context& ctx) override {
     if (!isValid) return;
 
-    glBindImageTexture(0, colorbuffer, 0, GL_FALSE, 0, GL_WRITE_ONLY,
+    glBindImageTexture(0, *colorbuffer, 0, GL_FALSE, 0, GL_WRITE_ONLY,
                        GL_RGBA32F);
     UseShader(ctx, shader);
 
@@ -64,7 +67,7 @@ class ComputeShaderNode : public ShaderNode {
     this->height = height;
     workgroupCountX = (width + 7) / 8;
     workgroupCountY = (height + 7) / 8;
-    glBindTexture(GL_TEXTURE_2D, colorbuffer);
+    glBindTexture(GL_TEXTURE_2D, *colorbuffer);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32F, width, height, 0, GL_RGBA,
                  GL_FLOAT, NULL);
   }
@@ -90,7 +93,7 @@ class ComputeShaderNode : public ShaderNode {
   int workgroupCountX = 1;
   int workgroupCountY = 1;
 
-  GLuint colorbuffer;
+  std::shared_ptr<TextureHandle> colorbuffer;
   std::shared_ptr<Shader> shader;
 
   GLuint tDiffuseLocation;
