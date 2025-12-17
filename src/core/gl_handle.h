@@ -1,0 +1,69 @@
+#pragma once
+
+#include <format>
+#include <string>
+#include <utility>
+
+#include "gl.h"
+
+/**
+ * OpenGL resource handle.
+ * Manages acquiring and releasing the resource.
+ */
+template <typename HandleTrait>
+class GLHandle {
+ public:
+  GLHandle() = default;
+
+  GLHandle(const GLHandle&) = delete;
+  GLHandle& operator=(const GLHandle&) = delete;
+
+  GLHandle(GLHandle&& other) noexcept { id = std::exchange(other.id, 0); }
+
+  GLHandle& operator=(GLHandle&& other) noexcept {
+    if (this != &other) {
+      Destroy();
+      id = std::exchange(other.id, 0);
+    }
+    return *this;
+  }
+
+  ~GLHandle() { Destroy(); }
+
+  operator GLuint() const { return id; }
+
+  GLuint Get() const { return id; }
+
+  void Init() {
+    if (id) Destroy();
+    HandleTrait::Create(id);
+  }
+
+  void Destroy() {
+    if (!id) return;
+    HandleTrait::Destroy(id);
+  }
+
+ private:
+  GLuint id = 0;
+};
+
+template <typename T>
+struct std::formatter<GLHandle<T>> : std::formatter<GLuint> {
+  auto format(const GLHandle<T>& handle, std::format_context& ctx) const {
+    return std::formatter<GLuint>::format(handle.Get(), ctx);
+  }
+};
+
+struct FramebufferTrait {
+  static void Create(GLuint& id);
+  static void Destroy(GLuint id);
+};
+
+struct TextureTrait {
+  static void Create(GLuint& id);
+  static void Destroy(GLuint id);
+};
+
+using FramebufferHandle = GLHandle<FramebufferTrait>;
+using TextureHandle = GLHandle<TextureTrait>;
