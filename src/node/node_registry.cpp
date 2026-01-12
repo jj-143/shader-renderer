@@ -16,6 +16,8 @@ std::unordered_map<std::string, NodeEntry> entries;
  * Spec data so input only on the src does nothing
  */
 void CopyNodeInfo(NodeInfo& dst, const NodeInfo& src) {
+  dst.name = src.name;
+
   if (!src.label.empty()) {
     dst.label = src.label;
   }
@@ -74,8 +76,9 @@ std::shared_ptr<ShaderNode> CreateNode(const std::string& name) {
   auto entry = registry::GetNodeEntry(name);
   if (!entry) return nullptr;
 
-  auto node = entry.value().Create();
-  CopyNodeInfo(*node, node->GetSpec());
+  auto node = (*entry).Create();
+
+  CopyNodeInfo(*node, (*entry).spec);
   return node;
 }
 
