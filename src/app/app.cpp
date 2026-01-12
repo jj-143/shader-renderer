@@ -1,11 +1,10 @@
 #include "app.h"
 
-#include <stb/stb_write.h>
-
 #include <filesystem>
 #include <format>
 #include <string>
 
+#include "config_stb.h"
 #include "global.h"
 #include "node_registry.h"
 #include "ops.h"
@@ -26,11 +25,11 @@ App::App() {
 bool App::Init(const Args& args) {
   App::InitDefaultsWithArgs(args);
 
-  stbi_flip_vertically_on_write(1);
-
   if (!ui.InitUI(args.vW, args.vH, args.title)) {
     return false;
   }
+
+  setupSTB();
 
   shaderManager = ShaderManager::Create();
 
