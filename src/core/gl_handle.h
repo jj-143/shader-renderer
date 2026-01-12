@@ -34,14 +34,17 @@ class GLHandle {
 
   GLuint Get() const { return id; }
 
+  bool Initialized() const { return id != 0; }
+
   void Init() {
-    if (id) Destroy();
+    if (Initialized()) Destroy();
     HandleTrait::Create(id);
   }
 
   void Destroy() {
-    if (!id) return;
+    if (!Initialized()) return;
     HandleTrait::Destroy(id);
+    id = 0;
   }
 
  private:
