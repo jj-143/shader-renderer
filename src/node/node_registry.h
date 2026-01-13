@@ -19,12 +19,17 @@ struct NodeEntry {
   std::function<std::shared_ptr<ShaderNode>()> Create;
 };
 
+struct NodeEntryListItem {
+  std::string name;
+  std::string label;
+};
+
 /// Register built-in Nodes
 void RegisterAllNodes();
 
 void RegisterNode(const NodeEntry &entry);
 
-std::vector<std::string> GetNodeNames();
+std::vector<NodeEntryListItem> GetNodeList();
 
 std::optional<NodeEntry> GetNodeEntry(const std::string &name);
 

@@ -64,11 +64,16 @@ std::optional<NodeEntry> GetNodeEntry(const std::string& name) {
   return std::nullopt;
 }
 
-std::vector<std::string> GetNodeNames() {
-  std::vector<std::string> result;
-  for (auto& [name, _] : entries) {
-    result.push_back(name);
+std::vector<NodeEntryListItem> GetNodeList() {
+  std::vector<NodeEntryListItem> result;
+
+  for (auto& [_, entry] : entries) {
+    result.push_back({
+        .name = entry.spec.name,
+        .label = entry.spec.label,
+    });
   }
+
   return result;
 }
 

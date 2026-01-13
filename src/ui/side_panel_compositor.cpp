@@ -77,9 +77,11 @@ void Region_Controls(renderer::Compositor& compositor) {
   ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, {8, 8});
 
   if (ImGui::BeginPopup("AddNode")) {
-    for (auto& name : node::registry::GetNodeNames()) {
-      if (ImGui::Selectable(name.c_str())) {
-        renderer::AddNode(name, compositor);
+    for (auto& item : node::registry::GetNodeList()) {
+      const auto& label = !item.label.empty() ? item.label : item.name;
+
+      if (ImGui::Selectable(label.c_str())) {
+        renderer::AddNode(item.name, compositor);
       }
     }
     ImGui::SetNextItemWidth(-FLT_MIN);
