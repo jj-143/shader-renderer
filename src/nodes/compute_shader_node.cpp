@@ -13,8 +13,8 @@ namespace {
 using namespace node;
 
 const auto Spec = NodeInfo{
-    .name = "ComputeShaderNode",
-    .label = "",
+    .name = "base.compute",
+    .label = "Compute Shader",
     .inputs = {Input(InputType::File, "Path", true)},
     .uniforms = {},
 };
@@ -25,7 +25,7 @@ namespace node {
 
 class ComputeShaderNode : public ShaderNode {
  public:
-  ComputeShaderNode() : ShaderNode("ComputeShaderNode") {}
+  ComputeShaderNode() : ShaderNode(Spec.name) {}
 
   std::shared_ptr<ShaderNode> Clone() override {
     return std::make_shared<ComputeShaderNode>(*this);

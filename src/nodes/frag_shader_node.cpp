@@ -13,8 +13,8 @@ namespace {
 using namespace node;
 
 const auto Spec = NodeInfo{
-    .name = "FragShaderNode",
-    .label = "",
+    .name = "base.fragment",
+    .label = "Fragment Shader",
     .inputs = {Input(InputType::File, "Path", true)},
     .uniforms = {},
 };
@@ -25,7 +25,7 @@ namespace node {
 
 class FragShaderNode : public ShaderNode {
  public:
-  FragShaderNode() : ShaderNode("FragShaderNode") {}
+  FragShaderNode() : ShaderNode(Spec.name) {}
 
   std::shared_ptr<ShaderNode> Clone() override {
     return std::make_shared<FragShaderNode>(*this);

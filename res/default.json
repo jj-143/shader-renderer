@@ -10,7 +10,7 @@
         }
       ],
       "label": "",
-      "name": "ComputeShaderNode",
+      "name": "base.compute",
       "uniforms": [
         {
           "name": "radius",
@@ -49,7 +49,7 @@
         }
       ],
       "label": "",
-      "name": "FragShaderNode"
+      "name": "base.fragment"
     }
   ]
 }
