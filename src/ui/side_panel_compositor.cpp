@@ -19,6 +19,7 @@ const float BIG_BUTTON_HEIGHT = ui::LINE_HEIGHT + 8 * 2;
 const float CONTROLS_HEIGHT = BIG_BUTTON_HEIGHT + 8 * 2;  // padded around
 
 const ImColor HEADER_BG = ui::colors::SHADE_5;
+const ImColor HEADER_BG_UNCONFIGURED = ImColor(80, 80, 39, 255);
 const ImColor HEADER_LINE = ui::colors::SHADE_9;
 const ImVec4& NODE_BG = ui::colors::SHADE_7;
 
@@ -92,7 +93,7 @@ void Region_Controls(renderer::Compositor& compositor) {
   ImGui::PopStyleColor();
 }
 
-void NodeHeaderBG() {
+void NodeHeaderBG(const node::ShaderNode& node) {
   float w = ImGui::GetContentRegionAvail().x;  // node width - 2 * padding.x
   ImVec2 pos = ImGui::GetCursorScreenPos();
 
@@ -100,11 +101,13 @@ void NodeHeaderBG() {
   ImVec2 end = pos + ImVec2{w + 8, LINE_HEIGHT + 4};   // after padding
   ImVec2 midStart = {start.x, (start.y + end.y) / 2};  // middle of the header
 
+  auto headerBG = node.configured ? HEADER_BG : HEADER_BG_UNCONFIGURED;
+
   // BG, rounding rect
-  ImGui::GetWindowDrawList()->AddRectFilled(start, end, HEADER_BG, 4);
+  ImGui::GetWindowDrawList()->AddRectFilled(start, end, headerBG, 4);
 
   // BG no rounding rect for bottom half
-  ImGui::GetWindowDrawList()->AddRectFilled(midStart, end, HEADER_BG, 0);
+  ImGui::GetWindowDrawList()->AddRectFilled(midStart, end, headerBG, 0);
 
   // Separator line
   ImGui::GetWindowDrawList()->AddLine({start.x, end.y}, end, HEADER_LINE, 1);
@@ -154,7 +157,7 @@ void NodeHeaderOptionButton(node::ShaderNode& node) {
 }
 
 void NodeHeader(node::ShaderNode& node) {
-  NodeHeaderBG();
+  NodeHeaderBG(node);
 
   ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, {4, 0});
 
