@@ -44,7 +44,7 @@ void RenderNodeInput(node::Node& node, node::Input& input, bool isUniform) {
 
   } else {
     ImGui::AlignTextToFramePadding();
-    ImGui::Text("%s", input.name.c_str());
+    ImGui::Text("%s%s", input.name.c_str(), input.required ? " *" : "");
   }
 
   // Field
