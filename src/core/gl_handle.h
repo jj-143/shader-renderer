@@ -58,6 +58,11 @@ struct std::formatter<GLHandle<T>> : std::formatter<GLuint> {
   }
 };
 
+struct BufferTrait {
+  static void Create(GLuint& id);
+  static void Destroy(GLuint id);
+};
+
 struct FramebufferTrait {
   static void Create(GLuint& id);
   static void Destroy(GLuint id);
@@ -68,5 +73,15 @@ struct TextureTrait {
   static void Destroy(GLuint id);
 };
 
+struct VAOTrait {
+  static void Create(GLuint& id);
+  static void Destroy(GLuint id);
+};
+
+using BufferHandle = GLHandle<BufferTrait>;
 using FramebufferHandle = GLHandle<FramebufferTrait>;
 using TextureHandle = GLHandle<TextureTrait>;
+using VAOHandle = GLHandle<VAOTrait>;
+
+/// An id for each VAO structure, for sharing VAOs
+using VAOID = int;
