@@ -7,18 +7,18 @@
 namespace task {
 
 class Task {
-  using Function = std::function<void(Task &)>;
+  using Function = std::function<void(Task&)>;
   using Callback = std::function<void(void)>;
   friend class TaskManager;
 
  public:
   std::atomic_bool isCanceled = false;
-  const char *name;
+  const char* name;
   float progress = 0;
   Function fn;
   Callback cleanup;
 
-  Task(const char *name, const Function &f);
+  Task(const char* name, const Function& f);
   ~Task();
 
   void Cancel();
@@ -27,7 +27,7 @@ class Task {
  private:
   std::unique_ptr<std::thread> thread;
 
-  void OnCleanup(const Callback &f);
+  void OnCleanup(const Callback& f);
   void _Run();
 };
 
@@ -41,7 +41,7 @@ class TaskManager {
 };
 
 template <typename F, typename... Args>
-std::unique_ptr<Task> CreateTask(const char *name, F const f, Args... args) {
+std::unique_ptr<Task> CreateTask(const char* name, F const f, Args... args) {
   return std::make_unique<Task>(name,
                                 std::bind(f, std::placeholders::_1, args...));
 }

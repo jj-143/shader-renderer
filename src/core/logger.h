@@ -8,12 +8,12 @@
 namespace logger {
 
 template <class... Args>
-void Info(std::string_view fmt, Args &&...args) {
+void Info(std::string_view fmt, Args&&... args) {
   std::println("[Info] {}", std::vformat(fmt, std::make_format_args(args...)));
 };
 
 template <class... Args>
-void Error(std::string_view fmt, Args &&...args) {
+void Error(std::string_view fmt, Args&&... args) {
   std::println(stderr,
                "\033[31m"
                "[Error] {}"
@@ -24,8 +24,8 @@ void Error(std::string_view fmt, Args &&...args) {
 template <class... Args>
 struct Debug {
   Debug(
-      std::string_view fmt, Args &&...args,
-      const std::source_location &location = std::source_location::current()) {
+      std::string_view fmt, Args&&... args,
+      const std::source_location& location = std::source_location::current()) {
     std::println(
         "\033[36m"
         "[Debug] {} ({}:{})"
@@ -36,6 +36,6 @@ struct Debug {
 };
 
 template <class... Args>
-Debug(std::string_view, Args &&...) -> Debug<Args...>;
+Debug(std::string_view, Args&&...) -> Debug<Args...>;
 
 }  // namespace logger

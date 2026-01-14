@@ -4,7 +4,7 @@
 
 namespace task {
 
-Task::Task(const char *name, const Function &f) : name(name), fn(f) {}
+Task::Task(const char* name, const Function& f) : name(name), fn(f) {}
 
 Task::~Task() { thread.reset(); }
 
@@ -15,7 +15,7 @@ void Task::Run() {
   thread->detach();
 }
 
-void Task::OnCleanup(const Callback &f) { this->cleanup = f; };
+void Task::OnCleanup(const Callback& f) { this->cleanup = f; };
 void Task::_Run() {
   fn(*this);
   if (cleanup) cleanup();

@@ -35,9 +35,9 @@ class Compositor : public std::enable_shared_from_this<Compositor> {
 
   void Configure();
 
-  void Execute(Context &ctx);
+  void Execute(Context& ctx);
 
-  void Validate(Context &ctx, std::vector<error::Error> &errors);
+  void Validate(Context& ctx, std::vector<error::Error>& errors);
 
   void SetSize(int width, int height);
 
@@ -50,14 +50,14 @@ class Compositor : public std::enable_shared_from_this<Compositor> {
   std::vector<std::shared_ptr<node::ShaderNode>> nodes;
 
   friend std::shared_ptr<Compositor> BuildCompositor(project::ProjectInfo);
-  friend bool AddNode(const std::string &name, Compositor &compositor);
-  friend bool RemoveNode(node::Node &target, Compositor &compositor);
+  friend bool AddNode(const std::string& name, Compositor& compositor);
+  friend bool RemoveNode(node::Node& target, Compositor& compositor);
 };
 
 std::shared_ptr<Compositor> BuildCompositor(project::ProjectInfo);
 
-bool AddNode(const std::string &name, Compositor &compositor);
+bool AddNode(const std::string& name, Compositor& compositor);
 
-bool RemoveNode(node::Node &target, Compositor &compositor);
+bool RemoveNode(node::Node& target, Compositor& compositor);
 
 }  // namespace renderer

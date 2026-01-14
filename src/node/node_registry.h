@@ -27,14 +27,14 @@ struct NodeEntryListItem {
 /// Register built-in Nodes
 void RegisterAllNodes();
 
-void RegisterNode(const NodeEntry &entry);
+void RegisterNode(const NodeEntry& entry);
 
 std::vector<NodeEntryListItem> GetNodeList();
 
-std::optional<NodeEntry> GetNodeEntry(const std::string &name);
+std::optional<NodeEntry> GetNodeEntry(const std::string& name);
 
-std::shared_ptr<ShaderNode> CreateNode(const std::string &name);
+std::shared_ptr<ShaderNode> CreateNode(const std::string& name);
 
-std::shared_ptr<ShaderNode> CreateNode(const NodeInfo &info);
+std::shared_ptr<ShaderNode> CreateNode(const NodeInfo& info);
 
 }  // namespace node::registry
