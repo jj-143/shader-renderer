@@ -31,8 +31,6 @@ class ComputeShaderNode : public ShaderNode {
     return std::make_shared<ComputeShaderNode>(*this);
   }
 
-  const NodeInfo& GetSpec() const override { return Spec; }
-
   void Init() override {
     colorbuffer = std::make_shared<TextureHandle>();
     colorbuffer->Init();

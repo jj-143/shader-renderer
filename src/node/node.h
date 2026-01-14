@@ -49,8 +49,6 @@ class Node : public NodeInfo {
 
   virtual ~Node() = default;
 
-  virtual const NodeInfo& GetSpec() const = 0;
-
   virtual void Init() {}
 
   virtual void Execute([[maybe_unused]] renderer::Context& ctx) {}

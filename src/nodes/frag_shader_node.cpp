@@ -31,8 +31,6 @@ class FragShaderNode : public ShaderNode {
     return std::make_shared<FragShaderNode>(*this);
   }
 
-  const NodeInfo& GetSpec() const override { return Spec; }
-
   void Init() override {
     colorbuffer = std::make_shared<TextureHandle>();
     framebuffer = std::make_shared<FramebufferHandle>();

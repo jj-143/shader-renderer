@@ -16,11 +16,6 @@ class ShaderNode : public Node {
   ShaderNode(const std::string& name, const std::string& label = "")
       : Node(name, label) {}
 
-  inline const NodeInfo& GetSpec() const override {
-    static NodeInfo empty;
-    return empty;
-  }
-
   inline virtual std::shared_ptr<ShaderNode> Clone() {
     return std::make_shared<ShaderNode>(*this);
   }
