@@ -4,6 +4,7 @@ namespace node::registry {
 
 void RegisterAllNodes() {
   RegisterLinearToSRGBNode();
+  RegisterModelViewerNode();
   RegisterComputeShaderNode();
   RegisterFragShaderNode();
 }

@@ -1,6 +1,8 @@
 
 #include "render_context.h"
 
+#include "gl.h"
+#include "gl_handle.h"
 #include "node_input.h"
 #include "shader.h"
 
@@ -16,6 +18,12 @@ void Context::UseShader(Shader& shader, std::vector<node::Input>& uniforms) {
   for (auto& [_, uniform] : this->uniforms) {
     UploadUniform(shader, uniform);
   }
+}
+
+std::pair<GLuint, bool> Context::GetOrCreateVAO(VAOID vaoID) {
+  auto [iter, inserted] = VAOs.try_emplace(vaoID);
+  if (inserted) iter->second.Init();
+  return {iter->second, inserted};
 }
 
 }  // namespace renderer

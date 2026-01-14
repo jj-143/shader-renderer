@@ -22,6 +22,8 @@ set(inc
   "src/core"
   "src/node"
   "src/nodes"
+  "src/nodes/model_viewer"
+  "src/nodes/model_viewer/internal"
   "src/platform_libs"
   "src/renderer"
   "src/ui"

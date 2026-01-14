@@ -1,0 +1,47 @@
+{
+  "camera": {
+    "defaultPosition": [
+      -2.2,
+      -3.8,
+      2.0
+    ],
+    "defaultRotation": [
+      0.0,
+      -25.0,
+      60.0
+    ],
+    "fov": 70.0,
+    "position": [
+      -2.2,
+      -3.8,
+      2.0
+    ],
+    "rotation": [
+      0.0,
+      -25.0,
+      60.0
+    ]
+  },
+  "nodes": [
+    {
+      "active": true,
+      "inputs": [],
+      "label": "Model Viewer",
+      "name": "example.model_viewer",
+      "uniforms": []
+    },
+    {
+      "active": true,
+      "inputs": [
+        {
+          "name": "Path",
+          "type": "file",
+          "value": "../shaders/convert-srgb.frag"
+        }
+      ],
+      "label": "Linear to sRGB",
+      "name": "convert.srgb",
+      "uniforms": []
+    }
+  ]
+}

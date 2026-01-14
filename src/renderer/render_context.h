@@ -5,6 +5,8 @@
 #include <vector>
 
 #include "camera.h"
+#include "gl.h"
+#include "gl_handle.h"
 #include "node_input.h"
 
 class ShaderManager;
@@ -13,6 +15,10 @@ struct Shader;
 namespace node {
 class Node;
 }  // namespace node
+
+namespace model_viewer {
+class SceneRenderer;
+}
 
 namespace renderer {
 
@@ -35,9 +41,14 @@ struct Context {
   Context(std::shared_ptr<Compositor> c, ShaderManager& s, Camera* cam)
       : compositor(c), shaderManager(s), camera(cam) {}
 
-  friend class node::Node;
+  std::pair<GLuint, bool> GetOrCreateVAO(VAOID vaoID);
+
+  friend class node::Node;                   // UseShader
+  friend class model_viewer::SceneRenderer;  // UseShader
 
  private:
+  std::unordered_map<VAOID, VAOHandle> VAOs;
+
   void UseShader(Shader& shader, std::vector<node::Input>& uniforms);
 };
 
