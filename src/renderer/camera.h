@@ -1,6 +1,7 @@
 #pragma once
 
 #include <glm/glm.hpp>
+#include <nlohmann/json.hpp>
 
 class Camera {
  public:
@@ -25,6 +26,8 @@ class Camera {
   inline bool IsWalkMode() { return mode == Mode::Walk; }
   inline bool IsNormalMode() { return mode == Mode::Normal; }
 
+  inline float GetAspectRatio() { return aspect; }
+
   void SetAspectRatio(float aspect);
 
   void SetFov(float fov);
@@ -35,6 +38,10 @@ class Camera {
   void UpdateTransform();
 
   Mode mode = Mode::Normal;
+
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE_WITH_DEFAULT(Camera, position, rotation,
+                                              defaultPosition, defaultRotation,
+                                              fov)
 
  private:
   float fov = 70.f;

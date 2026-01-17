@@ -69,6 +69,10 @@ void App::Run() {
 project::ProjectInfo App::SerializeProject() {
   project::ProjectInfo result;
 
+  // Camera
+  result.camera = renderer.camera;
+
+  // Compositor
   for (auto node : renderer.GetCompositor().GetNodes()) {
     result.nodes.push_back(*node);
   }

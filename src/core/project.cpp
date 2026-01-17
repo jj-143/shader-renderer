@@ -10,6 +10,7 @@
 #include "project_io.h"
 
 namespace {
+void RestoreCamera(Camera& dst, const Camera& src);
 void ToAbsPathInput(node::Input& input, const std::filesystem::path& parent);
 void ToAbsPaths(project::ProjectInfo& info);
 }  // namespace
@@ -35,6 +36,7 @@ std::expected<ProjectInfo, LoadError> MakeSingleShaderProject(
 
   return ProjectInfo{
       .path = path,
+      .camera = Camera{},
       .nodes = {nodeInfo},
       .temporary = true,
   };
@@ -67,6 +69,8 @@ bool LoadProjectInfo(const ProjectInfo& info) {
   auto& app = app::GetInstance();
   app.projectPath = info.path;
   app.isTemporaryProject = info.temporary;
+
+  RestoreCamera(app.renderer.camera, info.camera);
 
   app.renderer.CopyCompositor(renderer::BuildCompositor(info));
 
@@ -139,6 +143,16 @@ bool SaveProject(const std::string& path) {
 }  // namespace ops
 
 namespace {
+
+///  Copy and update its internal
+void RestoreCamera(Camera& dst, const Camera& src) {
+  float ogAspect = dst.GetAspectRatio();
+
+  dst = src;
+
+  dst.SetAspectRatio(ogAspect);  // This does UpdateLens()
+  dst.UpdateTransform();         // Update matricies
+}
 
 void ToAbsPathInput(node::Input& input, const std::filesystem::path& parent) {
   if (input.type != node::InputType::File) return;

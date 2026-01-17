@@ -72,7 +72,7 @@ NLOHMANN_JSON_SERIALIZE_ENUM(InputType, {
 namespace project {
 
 // ProjectInfo
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(ProjectInfo, nodes)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(ProjectInfo, camera, nodes)
 
 std::expected<ProjectInfo, LoadError> ReadProjectFile(std::string path) {
   if (!std::filesystem::exists(path)) {

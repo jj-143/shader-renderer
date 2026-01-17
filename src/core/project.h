@@ -3,12 +3,14 @@
 #include <string>
 #include <vector>
 
+#include "camera.h"
 #include "node.h"
 
 namespace project {
 
 struct ProjectInfo {
   std::string path;
+  Camera camera;
   std::vector<node::NodeInfo> nodes;
 
   // Runtime
