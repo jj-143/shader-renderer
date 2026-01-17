@@ -129,8 +129,19 @@ void UI::UpdateCameraControl() {
 
   ImGui::SetMouseCursor(ImGuiMouseCursor_None);
 
+  const bool shiftKey = glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS;
+
+  const float SPEED_MOVEMENT_WALK = 0.05;
+  const float SPEED_MOVEMENT_RUN = 0.12;
+
   auto& rotation = camera->rotation;
   auto& position = camera->position;
+
+  float mSpeed = SPEED_MOVEMENT_WALK;
+
+  if (shiftKey) {
+    mSpeed = SPEED_MOVEMENT_RUN;
+  }
 
   // Move
   glm::vec3 dPos = {0.0f, 0.0f, 0.0f};
@@ -146,15 +157,18 @@ void UI::UpdateCameraControl() {
   if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) {
     dPos.y += 1.0f;
   }
-
-  glm::vec3 movingForward = camera->forwards;
-  movingForward.z = 0;
-  (void)glm::normalize(movingForward);
+  if (glfwGetKey(window, GLFW_KEY_F) == GLFW_PRESS) {
+    dPos.z -= 1.0f;
+  }
+  if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS) {
+    dPos.z += 1.0f;
+  }
 
   if (glm::length(dPos) > 0.1f) {
     dPos = glm::normalize(dPos);
-    position += 0.02f * dPos.x * movingForward;
-    position += 0.02f * dPos.y * camera->right;
+    position += mSpeed * dPos.x * glm::cross(camera->globalUp, camera->right);
+    position += mSpeed * dPos.y * camera->right;
+    position += mSpeed * dPos.z * camera->globalUp;
   }
 
   // Rotate
