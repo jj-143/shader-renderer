@@ -26,7 +26,6 @@ struct FileRendererParams {
 class FileRenderer {
  public:
   renderer::Renderer renderer;
-  Camera camera;
 
   std::optional<std::vector<error::Error>> Setup(
       const FileRendererParams params, GLFWwindow& renderWindow);
