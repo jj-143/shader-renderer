@@ -94,10 +94,6 @@ void App::InitDefaultsWithArgs(const Args& args) {
 
   // Others
   projectPath = args.path;
-
-  // Set default Camera position. forward: +Y, right: +X, up: +Z
-  renderer.camera.defaultRotation = {0, 0, 90};
-  renderer.camera.Reset();
 }
 
 void App::LoadProject() {

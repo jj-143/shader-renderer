@@ -8,10 +8,10 @@ class Camera {
   enum class Mode { Normal, Walk };
 
   glm::vec3 position{};
-  glm::vec3 rotation{};
+  glm::vec3 rotation{0, 0, 90};
 
   glm::vec3 defaultPosition{};
-  glm::vec3 defaultRotation{};
+  glm::vec3 defaultRotation{0, 0, 90};  // +Y forward, +X right, +Z up
 
   glm::vec3 forwards{};
   glm::vec3 right{};
