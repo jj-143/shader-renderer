@@ -91,6 +91,7 @@ class Node : public NodeInfo {
  private:
   std::vector<std::shared_ptr<Shader>> shaders;
 
+ protected:
   /// Changes that only need Execute without validation.
   void MarkAsValueChanged();
 
