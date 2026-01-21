@@ -18,6 +18,7 @@ inline const int         DEFAULT_VIEWPORT_HEIGHT   = 768;
 inline const char*       DEFAULT_WINDOW_TITLE      = "Shader Renderer";
 
 inline const fs::path    BINARY_ROOT         = platform_utils::GetBinaryRoot();
+inline const fs::path    SHADER_ROOT         = BINARY_ROOT / "shaders";
 inline const std::string DEFAULT_PROJECT     = (BINARY_ROOT / "res/default.json").string();
 
 // Internal shader chunks
