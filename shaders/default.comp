@@ -22,8 +22,11 @@ bool ray_intersect(vec3 orig, vec3 dir, inout float d, inout vec3 n, vec3 pos, f
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   // Build the Camera Ray
   float fov = radians(50.0);
-  float x = (2.0 * (fragCoord.x + 0.5) / iResolution.x - 1.0) * tan(fov / 2.0);
-  float y = (2.0 * (fragCoord.y + 0.5) / iResolution.y - 1.0) * tan(fov / 2.0) * iResolution.y / iResolution.x;
+
+  // Using vertical FOV
+  float x = (2.0 * (fragCoord.x + 0.5) / iResolution.x - 1.0) * tan(fov / 2.0) * iResolution.x / iResolution.y;
+  float y = (2.0 * (fragCoord.y + 0.5) / iResolution.y - 1.0) * tan(fov / 2.0);
+
   vec3 ray_dir = normalize(vec3(x, y, -1));
 
   // Scene

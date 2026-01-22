@@ -475,12 +475,11 @@ void UI::RenderViewport() {
 
       // show only if it's not fit (different ratio)
       if (output.height * vW != vH * output.width) {
-        // Note: viewport width = showing 100% of Render output width
-        // = cropped or letterboxed vertically.
-        ImVec2 size(vW, float(output.height) / output.width * vW);
+        // Vertical FOV: viewport height = output height
+        ImVec2 size{float(output.width) / output.height * vH, (float)vH};
 
         // Center position
-        ImVec2 iPos = pos + ImVec2(0, (vH - size.y) / 2);
+        ImVec2 iPos = pos + ImVec2{(vW - size.x) / 2.0f, 0.0f};
 
         ImDrawList* draw_list = ImGui::GetWindowDrawList();
         static const ImColor color(TEXT_COLOR);
