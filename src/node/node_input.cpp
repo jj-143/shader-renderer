@@ -35,4 +35,10 @@ bool Input::HasValue() {
   return !Value<std::string>().empty();
 }
 
+void Input::OnValue(const InputValue& newValue) {
+  value = newValue;
+
+  if (OnUpdateFn) OnUpdateFn(*this);
+}
+
 }  // namespace node

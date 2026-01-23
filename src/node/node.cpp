@@ -58,7 +58,7 @@ void Node::UseShader(renderer::Context& ctx, std::shared_ptr<Shader> shader) {
 }
 
 void Node::OnInputChange(Input& input, const InputValue& value) {
-  input.value = value;
+  input.OnValue(value);
 
   Configure();
 
