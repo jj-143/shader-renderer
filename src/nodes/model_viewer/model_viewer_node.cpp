@@ -2,8 +2,9 @@
 #include <string>
 
 #include "global.h"
+#include "import_model.h"
 #include "material.h"
-#include "mesh.h"
+#include "node_input.h"
 #include "node_registry.h"
 #include "render_scene_node_internal.h"
 #include "scene.h"
@@ -21,7 +22,10 @@ using namespace model_viewer;
 const auto Spec = NodeInfo{
     .name = "example.model_viewer",
     .label = "Model Viewer",
-    .inputs = {},
+    .inputs =
+        {
+            Input(InputType::File, "Model", true),
+        },
     .uniforms = {},
 };
 
@@ -40,21 +44,34 @@ class ModelViewerNode : public RenderSceneNodeInternal {
   void Init() override {
     RenderSceneNodeInternal::Init();
 
-    MakeDefaultCube();
+    GetInput("Model")->OnUpdateFn = [this](auto) { object.reset(); };
+  }
+
+  void Validate(renderer::Context& ctx) override {
+    ValidateModel();
+    RenderSceneNodeInternal::Validate(ctx);
   }
 
  private:
   std::shared_ptr<SceneObject> object;
 
-  void MakeDefaultCube() {
+  void ValidateModel() {
+    if (object) return;
+
+    const auto& path = GetInput("Model")->Value<std::string>();
+
+    if (path.empty()) return;
+
     scene.objects.clear();
 
-    object = std::make_shared<SceneObject>();
+    if (object = ImportModel(path); !object) return;
 
-    object->SetMesh(Cube());
     object->material = std::make_shared<Material>(DEFAULT_VERT, DEFAULT_FRAG);
 
     scene.objects.push_back(object);
+
+    // Make sure to validate the Mesh
+    MarkForValidation();
   }
 };
 
