@@ -9,6 +9,8 @@
 #include <glm/gtx/matrix_decompose.hpp>
 #include <glm/gtx/quaternion.hpp>  // toMat4
 
+#include "mesh.h"
+
 namespace {
 
 const glm::mat4 YupToZup =
@@ -63,6 +65,14 @@ void Transform::Update() {
   normalMatrix = glm::inverseTranspose(glm::mat3(modelMatrix));
 
   isDirty = false;
+}
+
+void SceneObject::SetMesh(std::shared_ptr<Mesh> mesh) {
+  this->mesh = mesh;
+
+  if (!mesh) return;
+
+  transform.SetTransform(mesh->transformMatrix);
 }
 
 }  // namespace model_viewer

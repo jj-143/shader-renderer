@@ -50,6 +50,12 @@ class SceneObject {
   Transform transform;
 
   std::shared_ptr<Material> material;
+
+  std::shared_ptr<Mesh> GetMesh() const { return mesh; }
+
+  void SetMesh(std::shared_ptr<Mesh> mesh);
+
+ private:
   std::shared_ptr<Mesh> mesh;
 };
 

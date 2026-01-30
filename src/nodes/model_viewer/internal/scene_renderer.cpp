@@ -27,10 +27,10 @@ void SceneRenderer::Render(renderer::Context& ctx, const Scene& scene) {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
   for (const auto& obj : scene.objects) {
-    if (!obj || !obj->material || !obj->mesh) continue;
+    if (!obj || !obj->material || !obj->GetMesh()) continue;
 
     const auto& material = obj->material;
-    const auto& mesh = obj->mesh;
+    const auto& mesh = obj->GetMesh();
 
     // Upload Uniforms
     ctx.UseShader(*material->shader, uniforms);
@@ -62,7 +62,7 @@ using namespace model_viewer;
 /// Prepare Meshes -- Create & Format VAO
 void ValidateMeshes(renderer::Context& ctx, const Scene& scene) {
   for (const auto& object : scene.objects) {
-    const auto& mesh = object->mesh;
+    const auto& mesh = object->GetMesh();
 
     if (!mesh) continue;
 

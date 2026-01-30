@@ -51,7 +51,7 @@ class ModelViewerNode : public RenderSceneNodeInternal {
 
     object = std::make_shared<SceneObject>();
 
-    object->mesh = Cube();
+    object->SetMesh(Cube());
     object->material = std::make_shared<Material>(DEFAULT_VERT, DEFAULT_FRAG);
 
     scene.objects.push_back(object);
