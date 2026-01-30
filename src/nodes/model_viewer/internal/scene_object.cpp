@@ -6,7 +6,17 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtx/matrix_decompose.hpp>
 #include <glm/gtx/quaternion.hpp>  // toMat4
+
+namespace {
+
+const glm::mat4 YupToZup =
+    glm::rotate(glm::mat4{1}, glm::radians(90.f), glm::vec3{1, 0, 0});
+
+const glm::mat4 AxisConversion = YupToZup;
+
+}  // namespace
 
 namespace model_viewer {
 
@@ -30,6 +40,16 @@ void Transform::Rotate(float deg, const glm::vec3& axis, bool global) {
   } else {
     rotation = rotation * Q;
   }
+
+  isDirty = true;
+}
+
+void Transform::SetTransform(const glm::mat4& transform) {
+  glm::vec3 _skew;
+  glm::vec4 _perspective;
+
+  glm::decompose(AxisConversion * transform, scale, rotation, position, _skew,
+                 _perspective);
 
   isDirty = true;
 }

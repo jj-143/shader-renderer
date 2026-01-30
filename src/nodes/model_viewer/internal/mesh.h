@@ -37,6 +37,9 @@ class Mesh {
   std::vector<Vertex> vertices;
   std::vector<VertexIndex> indices;
 
+  /// Original global tranform
+  glm::mat4 transformMatrix{1};
+
   void Init();
 
   void BindData() const;

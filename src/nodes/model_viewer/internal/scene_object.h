@@ -32,6 +32,8 @@ class Transform {
 
   void Rotate(float deg, const glm::vec3& axis, bool global = false);
 
+  void SetTransform(const glm::mat4& transform);
+
  private:
   glm::mat4 modelMatrix;
   glm::mat3 normalMatrix;
