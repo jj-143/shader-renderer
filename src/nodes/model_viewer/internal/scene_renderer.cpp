@@ -36,6 +36,8 @@ void SceneRenderer::Render(renderer::Context& ctx, const Scene& scene) {
     ctx.UseShader(*material->shader, uniforms);
 
     // Material
+    material->UploadTextures();
+
     material->UploadViewModel(ctx.camera->view * obj->transform.ModelMatrix());
     material->UploadViewNormal(glm::mat3(ctx.camera->view) *
                                obj->transform.NormalMatrix());

@@ -14,14 +14,22 @@ struct Context;
 
 namespace model_viewer {
 
+class Texture;
+
 class Material {
  public:
   bool isValid = false;
 
   std::shared_ptr<Shader> shader;
 
+  std::shared_ptr<Texture> tDiffuse;
+  std::shared_ptr<Texture> tNormal;
+  std::shared_ptr<Texture> tARM;
+
   Material(const std::string& vertPath, const std::string& fragPath)
       : vertPath(vertPath), fragPath(fragPath) {}
+
+  void UploadTextures() const;
 
   void UploadViewModel(const glm::mat4& viewModel) const;
 
@@ -35,6 +43,14 @@ class Material {
 
   GLuint lViewModel = 0;
   GLuint lViewNormal = 0;
+
+  GLuint lDiffuse = 0;
+  GLuint lNormal = 0;
+  GLuint lARM = 0;
+
+  GLuint lUseDiffuseTexure = 0;
+  GLuint lUseNormalTexture = 0;
+  GLuint lUseARMTexture = 0;
 };
 
 }  // namespace model_viewer

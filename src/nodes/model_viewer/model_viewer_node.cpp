@@ -10,6 +10,7 @@
 #include "scene.h"
 #include "scene_object.h"
 #include "shader_node.h"
+#include "texture.h"
 
 const auto DEFAULT_VERT = (global::SHADER_ROOT / "material.vert").string();
 const auto DEFAULT_FRAG = (global::SHADER_ROOT / "material.frag").string();
@@ -27,6 +28,9 @@ const auto Spec = NodeInfo{
             Input(InputType::File, "Model", true),
             Input(InputType::File, "Vertex Shader", DEFAULT_VERT, true),
             Input(InputType::File, "Fragment Shader", DEFAULT_FRAG, true),
+            Input(InputType::File, "Diffuse"),
+            Input(InputType::File, "Normal"),
+            Input(InputType::File, "AO/Rough/Metal"),
         },
     .uniforms = {},
 };
@@ -51,17 +55,28 @@ class ModelViewerNode : public RenderSceneNodeInternal {
     GetInput("Vertex Shader")->OnUpdateFn =
         GetInput("Fragment Shader")->OnUpdateFn =
             [this](auto) { material.reset(); };
+
+    GetInput("Model")->OnUpdateFn = [&](auto) { object.reset(); };
+    GetInput("Diffuse")->OnUpdateFn = [&](auto) { tDiffuse.reset(); };
+    GetInput("Normal")->OnUpdateFn = [&](auto) { tNormal.reset(); };
+    GetInput("AO/Rough/Metal")->OnUpdateFn = [&](auto) { tARM.reset(); };
   }
 
   void Validate(renderer::Context& ctx) override {
     ValidateModel();
     ValidateMaterial();
+    ValidateDiffuse();
+    ValidateNormal();
+    ValidateARM();
     RenderSceneNodeInternal::Validate(ctx);
   }
 
  private:
   std::shared_ptr<SceneObject> object;
   std::shared_ptr<Material> material;
+  std::shared_ptr<Texture> tDiffuse;
+  std::shared_ptr<Texture> tNormal;
+  std::shared_ptr<Texture> tARM;
 
   void ValidateModel() {
     if (object) return;
@@ -94,12 +109,60 @@ class ModelViewerNode : public RenderSceneNodeInternal {
     if (vertPath.empty() || fragPath.empty()) return;
 
     material = std::make_shared<Material>(vertPath, fragPath);
+    material->tDiffuse = tDiffuse;
+    material->tNormal = tNormal;
+    material->tARM = tARM;
 
     if (object) {
       object->material = material;
     }
 
     MarkForValidation();
+  }
+
+  void ValidateDiffuse() {
+    if (tDiffuse) return;
+
+    auto path = GetInput("Diffuse")->Value<std::string>();
+
+    if (path.empty()) return;
+
+    tDiffuse = std::make_shared<Texture>(path);
+    LoadTexture(*tDiffuse);
+
+    if (material) {
+      material->tDiffuse = tDiffuse;
+    }
+  }
+
+  void ValidateNormal() {
+    if (tNormal) return;
+
+    auto path = GetInput("Normal")->Value<std::string>();
+
+    if (path.empty()) return;
+
+    tNormal = std::make_shared<Texture>(path);
+    LoadTexture(*tNormal, GL_RGBA);
+
+    if (material) {
+      material->tNormal = tNormal;
+    }
+  }
+
+  void ValidateARM() {
+    if (tARM) return;
+
+    auto path = GetInput("AO/Rough/Metal")->Value<std::string>();
+
+    if (path.empty()) return;
+
+    tARM = std::make_shared<Texture>(path);
+    LoadTexture(*tARM, GL_RGBA);
+
+    if (material) {
+      material->tARM = tARM;
+    }
   }
 };
 
