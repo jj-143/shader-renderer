@@ -25,6 +25,8 @@ const auto Spec = NodeInfo{
     .inputs =
         {
             Input(InputType::File, "Model", true),
+            Input(InputType::File, "Vertex Shader", DEFAULT_VERT, true),
+            Input(InputType::File, "Fragment Shader", DEFAULT_FRAG, true),
         },
     .uniforms = {},
 };
@@ -45,15 +47,21 @@ class ModelViewerNode : public RenderSceneNodeInternal {
     RenderSceneNodeInternal::Init();
 
     GetInput("Model")->OnUpdateFn = [this](auto) { object.reset(); };
+
+    GetInput("Vertex Shader")->OnUpdateFn =
+        GetInput("Fragment Shader")->OnUpdateFn =
+            [this](auto) { material.reset(); };
   }
 
   void Validate(renderer::Context& ctx) override {
     ValidateModel();
+    ValidateMaterial();
     RenderSceneNodeInternal::Validate(ctx);
   }
 
  private:
   std::shared_ptr<SceneObject> object;
+  std::shared_ptr<Material> material;
 
   void ValidateModel() {
     if (object) return;
@@ -66,11 +74,31 @@ class ModelViewerNode : public RenderSceneNodeInternal {
 
     if (object = ImportModel(path); !object) return;
 
-    object->material = std::make_shared<Material>(DEFAULT_VERT, DEFAULT_FRAG);
+    object->material = material;
 
     scene.objects.push_back(object);
 
     // Make sure to validate the Mesh
+    MarkForValidation();
+  }
+
+  void ValidateMaterial() {
+    if (material) return;
+
+    auto vertInput = GetInput("Vertex Shader");
+    auto fragInput = GetInput("Fragment Shader");
+
+    const auto& vertPath = vertInput->Value<std::string>();
+    const auto& fragPath = fragInput->Value<std::string>();
+
+    if (vertPath.empty() || fragPath.empty()) return;
+
+    material = std::make_shared<Material>(vertPath, fragPath);
+
+    if (object) {
+      object->material = material;
+    }
+
     MarkForValidation();
   }
 };
