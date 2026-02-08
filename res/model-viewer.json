@@ -25,23 +25,15 @@
   "nodes": [
     {
       "active": true,
-      "inputs": [],
-      "label": "Model Viewer",
-      "name": "example.model_viewer",
-      "uniforms": []
+      "name": "example.model_viewer"
     },
     {
       "active": true,
-      "inputs": [
-        {
-          "name": "Path",
-          "type": "file",
-          "value": "../shaders/convert-srgb.frag"
-        }
-      ],
-      "label": "Linear to sRGB",
-      "name": "convert.srgb",
-      "uniforms": []
+      "name": "convert.agx"
+    },
+    {
+      "active": true,
+      "name": "convert.srgb"
     }
   ]
 }
