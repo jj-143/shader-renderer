@@ -31,6 +31,7 @@ const auto Spec = NodeInfo{
             Input(InputType::File, "Diffuse"),
             Input(InputType::File, "Normal"),
             Input(InputType::File, "AO/Rough/Metal"),
+            Input(InputType::File, "Emission"),
         },
     .uniforms = {},
 };
@@ -60,6 +61,7 @@ class ModelViewerNode : public RenderSceneNodeInternal {
     GetInput("Diffuse")->OnUpdateFn = [&](auto) { tDiffuse.reset(); };
     GetInput("Normal")->OnUpdateFn = [&](auto) { tNormal.reset(); };
     GetInput("AO/Rough/Metal")->OnUpdateFn = [&](auto) { tARM.reset(); };
+    GetInput("Emission")->OnUpdateFn = [&](auto) { tEmission.reset(); };
   }
 
   void Validate(renderer::Context& ctx) override {
@@ -68,6 +70,7 @@ class ModelViewerNode : public RenderSceneNodeInternal {
     ValidateDiffuse();
     ValidateNormal();
     ValidateARM();
+    ValidateEmission();
     RenderSceneNodeInternal::Validate(ctx);
   }
 
@@ -77,6 +80,7 @@ class ModelViewerNode : public RenderSceneNodeInternal {
   std::shared_ptr<Texture> tDiffuse;
   std::shared_ptr<Texture> tNormal;
   std::shared_ptr<Texture> tARM;
+  std::shared_ptr<Texture> tEmission;
 
   void ValidateModel() {
     if (object) return;
@@ -112,6 +116,7 @@ class ModelViewerNode : public RenderSceneNodeInternal {
     material->tDiffuse = tDiffuse;
     material->tNormal = tNormal;
     material->tARM = tARM;
+    material->tEmission = tEmission;
 
     if (object) {
       object->material = material;
@@ -162,6 +167,21 @@ class ModelViewerNode : public RenderSceneNodeInternal {
 
     if (material) {
       material->tARM = tARM;
+    }
+  }
+
+  void ValidateEmission() {
+    if (tEmission) return;
+
+    auto path = GetInput("Emission")->Value<std::string>();
+
+    if (path.empty()) return;
+
+    tEmission = std::make_shared<Texture>(path);
+    LoadTexture(*tEmission);
+
+    if (material) {
+      material->tEmission = tEmission;
     }
   }
 };

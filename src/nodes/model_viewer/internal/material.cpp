@@ -44,6 +44,17 @@ void Material::UploadTextures() const {
   } else {
     glUniform1i(lUseARMTexture, 0);
   }
+
+  // Emission
+  if (tEmission) {
+    int idx = 3;
+    glActiveTexture(GL_TEXTURE0 + idx);
+    glBindTexture(GL_TEXTURE_2D, *tEmission);
+    glUniform1i(lEmission, idx);
+    glUniform1i(lUseEmissionTexture, 1);
+  } else {
+    glUniform1i(lUseEmissionTexture, 0);
+  }
 }
 
 void Material::UploadViewModel(const glm::mat4& viewModel) const {
@@ -70,10 +81,12 @@ void Material::Validate(renderer::Context& ctx) {
   lDiffuse = glGetUniformLocation(program, "tDiffuse");
   lNormal = glGetUniformLocation(program, "tNormal");
   lARM = glGetUniformLocation(program, "tARM");
+  lEmission = glGetUniformLocation(program, "tEmission");
 
   lUseDiffuseTexure = glGetUniformLocation(program, "useDiffuseTexture");
   lUseNormalTexture = glGetUniformLocation(program, "useNormalTexture");
   lUseARMTexture = glGetUniformLocation(program, "useARMTexture");
+  lUseEmissionTexture = glGetUniformLocation(program, "useEmissionTexture");
 }
 
 }  // namespace model_viewer

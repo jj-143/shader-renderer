@@ -25,6 +25,7 @@ class Material {
   std::shared_ptr<Texture> tDiffuse;
   std::shared_ptr<Texture> tNormal;
   std::shared_ptr<Texture> tARM;
+  std::shared_ptr<Texture> tEmission;
 
   Material(const std::string& vertPath, const std::string& fragPath)
       : vertPath(vertPath), fragPath(fragPath) {}
@@ -47,10 +48,12 @@ class Material {
   GLuint lDiffuse = 0;
   GLuint lNormal = 0;
   GLuint lARM = 0;
+  GLuint lEmission = 0;
 
   GLuint lUseDiffuseTexure = 0;
   GLuint lUseNormalTexture = 0;
   GLuint lUseARMTexture = 0;
+  GLuint lUseEmissionTexture = 0;
 };
 
 }  // namespace model_viewer
