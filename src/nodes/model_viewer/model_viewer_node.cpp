@@ -57,7 +57,6 @@ class ModelViewerNode : public RenderSceneNodeInternal {
         GetInput("Fragment Shader")->OnUpdateFn =
             [this](auto) { material.reset(); };
 
-    GetInput("Model")->OnUpdateFn = [&](auto) { object.reset(); };
     GetInput("Diffuse")->OnUpdateFn = [&](auto) { tDiffuse.reset(); };
     GetInput("Normal")->OnUpdateFn = [&](auto) { tNormal.reset(); };
     GetInput("AO/Rough/Metal")->OnUpdateFn = [&](auto) { tARM.reset(); };
