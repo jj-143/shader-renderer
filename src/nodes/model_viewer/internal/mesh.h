@@ -9,7 +9,7 @@
 
 namespace model_viewer {
 
-using VertexIndex = uint;
+using VertexIndex = unsigned int;
 const GLenum VertexIndexSize = GL_UNSIGNED_INT;
 
 struct Vertex {

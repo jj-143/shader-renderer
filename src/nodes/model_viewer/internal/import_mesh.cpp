@@ -4,6 +4,7 @@
 #include <assimp/scene.h>
 
 #include <assimp/Importer.hpp>
+#include <cstddef>
 #include <glm/glm.hpp>
 #include <memory>
 #include <vector>
@@ -75,7 +76,7 @@ std::shared_ptr<Mesh> BuildMesh(const aiMesh* mesh,
   bool anyIncompleteVertex = false;
 
   // Vertex data
-  for (uint i = 0; i < mesh->mNumVertices; ++i) {
+  for (std::size_t i = 0; i < mesh->mNumVertices; ++i) {
     const aiVector3D* vp = &mesh->mVertices[i];
     const aiVector3D* vn = &mesh->mNormals[i];
     const aiVector3D* vtan = &mesh->mTangents[i];
@@ -93,10 +94,10 @@ std::shared_ptr<Mesh> BuildMesh(const aiMesh* mesh,
   }
 
   // Indices
-  for (uint iFace = 0; iFace < mesh->mNumFaces; ++iFace) {
+  for (std::size_t iFace = 0; iFace < mesh->mNumFaces; ++iFace) {
     const aiFace* face = &mesh->mFaces[iFace];
 
-    for (uint i = 0; i < face->mNumIndices; ++i) {
+    for (std::size_t i = 0; i < face->mNumIndices; ++i) {
       result->indices.push_back(face->mIndices[i]);
     }
   }
@@ -118,13 +119,13 @@ void ParseNode(const aiNode* node, const aiScene* scene,
   glm::mat4 transform = parentTransform * Mat4(node->mTransformation);
 
   // Mesh from this
-  for (uint i = 0; i < node->mNumMeshes; ++i) {
+  for (std::size_t i = 0; i < node->mNumMeshes; ++i) {
     const aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
     result.push_back(BuildMesh(mesh, transform));
   }
 
   // From its children
-  for (uint i = 0; i < node->mNumChildren; ++i) {
+  for (std::size_t i = 0; i < node->mNumChildren; ++i) {
     ParseNode(node->mChildren[i], scene, result, transform);
   }
 }
