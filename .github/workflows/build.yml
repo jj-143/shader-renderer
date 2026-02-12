@@ -2,7 +2,7 @@ name: Build Latest (Windows)
 
 on:
   push:
-    branches: ["main"]
+    branches: ["build_latest"]
 
 jobs:
   build-windows:
