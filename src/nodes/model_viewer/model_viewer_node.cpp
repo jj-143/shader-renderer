@@ -20,12 +20,19 @@ namespace {
 using namespace node;
 using namespace model_viewer;
 
+// TODO: InputBuilder
+Input MakeModelInput() {
+  auto input = Input(InputType::File, "Model", true);
+  input.label = "Model (FBX/GLTF)";
+  return input;
+}
+
 const auto Spec = NodeInfo{
     .name = "example.model_viewer",
     .label = "Model Viewer",
     .inputs =
         {
-            Input(InputType::File, "Model", true),
+            MakeModelInput(),
             Input(InputType::File, "Vertex Shader", DEFAULT_VERT, true),
             Input(InputType::File, "Fragment Shader", DEFAULT_FRAG, true),
             Input(InputType::File, "Diffuse"),
