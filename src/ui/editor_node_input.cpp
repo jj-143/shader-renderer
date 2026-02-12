@@ -32,7 +32,7 @@ namespace ui::editor {
 void RenderNodeInput(node::Node& node, node::Input& input, bool isUniform) {
   ImGui::PushID(&input);
 
-  // Label
+  // Label (Uniform)
   if (isUniform) {
     if (ImGui::Button(input.name.c_str(), {side_panel::FIELD_START - 16, 0})) {
       popup::Open(popup::EDIT_UNIFORM);
@@ -42,9 +42,12 @@ void RenderNodeInput(node::Node& node, node::Input& input, bool isUniform) {
 
     popup::EditUniform(node, &input);
 
-  } else {
+  }
+  // Label (Input)
+  else {
     ImGui::AlignTextToFramePadding();
-    ImGui::Text("%s%s", input.name.c_str(), input.required ? " *" : "");
+    ImGui::Text("%s%s", input.DisplayLabel().c_str(),
+                input.required ? " *" : "");
   }
 
   // Field

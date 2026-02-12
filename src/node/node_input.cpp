@@ -28,6 +28,10 @@ Input::Input(InputType type, std::string name, bool required)
   }
 }
 
+const std::string& Input::DisplayLabel() const {
+  return !label.empty() ? label : name;
+}
+
 bool Input::HasValue() {
   /// NOTE: Currently, only InputType::File allows empty value (empty string).
   if (type != InputType::File) return true;

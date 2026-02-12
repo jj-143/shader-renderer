@@ -16,6 +16,7 @@ class Input {
  public:
   InputType type;
   std::string name;
+  std::string label;
   bool required = false;
 
   InputValue value;
@@ -24,6 +25,9 @@ class Input {
   Input(InputType type, std::string name, bool required = false);
   Input(InputType type, std::string name, InputValue value,
         bool required = false);
+
+  /// Returns label if exists, otherwise name
+  const std::string& DisplayLabel() const;
 
   /**
    * Whether the input has value for InputTypes allowing empty value.
