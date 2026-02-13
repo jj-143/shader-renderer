@@ -8,14 +8,11 @@ Tiny app for GLSL shader coding
 
 ### Compositor Rack
 
-- 2 shader nodes: `ComputeShaderNode`, `FragShaderNode`
-- Activate / Deactivate node
-- Add / Edit uniforms
-
-### Project
-
-- Project file (.json) for save / load
-- Load a single compute shader file, imported as a single node setup
+- Base nodes — **Compute Shader**, **Fragment Shader**
+- "Presets" (Fragment Shader) — **Linear to sRGB**, **Tonemapping AgX**
+- **Model Viewer Node**
+  - Render model file (FBX/GLTF) with PBR textures
+  - ![model-viewer][]
 
 ### Render to file
 
@@ -23,12 +20,12 @@ Tiny app for GLSL shader coding
 
 ### Misc
 
-- FPS style viewport navigation
+- Save / Load as project file (.json)
 
+- FPS style viewport navigation
   - `<Tab>` to switch between camera modes
 
 - Partial [Shadertoy][] compatibility
-
   - `iTime`, `iResolution`, `mainImage()`
 
 - Automatically compiles shaders on file changes
@@ -79,5 +76,6 @@ Or, use VS Code with CMake Tools extension (MinGW Kit).
 <!-- Links -->
 
 [screenshot]: docs/screenshot.png
+[model-viewer]: docs/model-viewer.png
 [Shadertoy]: https://shadertoy.com
 [nativefiledialog]: https://github.com/mlabbe/nativefiledialog
