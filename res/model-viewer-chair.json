@@ -1,0 +1,77 @@
+{
+  "camera": {
+    "defaultPosition": [
+      0,
+      -2,
+      1.5
+    ],
+    "defaultRotation": [
+      0.0,
+      -25,
+      90
+    ],
+    "fov": 47.0,
+    "position": [
+      0,
+      -2,
+      1.5
+    ],
+    "rotation": [
+      0.0,
+      -25,
+      90
+    ]
+  },
+  "nodes": [
+    {
+      "active": true,
+      "inputs": [
+        {
+          "name": "Model",
+          "type": "file",
+          "value": "mid_century_lounge_chair/mid_century_lounge_chair_2k.gltf"
+        },
+        {
+          "name": "Diffuse",
+          "type": "file",
+          "value": "mid_century_lounge_chair/textures/mid_century_lounge_chair_diff_2k.png"
+        },
+        {
+          "name": "Normal",
+          "type": "file",
+          "value": "mid_century_lounge_chair/textures/mid_century_lounge_chair_nor_gl_2k.png"
+        },
+        {
+          "name": "AO/Rough/Metal",
+          "type": "file",
+          "value": "mid_century_lounge_chair/textures/mid_century_lounge_chair_arm_2k.png"
+        },
+        {
+          "name": "Emission",
+          "type": "file",
+          "value": ""
+        }
+      ],
+      "label": "Model Viewer",
+      "name": "example.model_viewer"
+    },
+    {
+      "active": true,
+      "label": "Tonemapping AgX",
+      "name": "convert.agx",
+      "uniforms": [
+        {
+          "name": "exposure",
+          "type": "float",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "active": true,
+      "label": "Linear to sRGB",
+      "name": "convert.srgb",
+      "uniforms": []
+    }
+  ]
+}
