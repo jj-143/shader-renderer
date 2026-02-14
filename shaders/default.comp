@@ -1,6 +1,8 @@
-uniform float radius;
-uniform vec4 diffuse;
-uniform vec4 bg;
+// Compute shader without uniforms
+
+float radius = 1.0;
+vec4 diffuse = vec4(16, 54, 56, 255) / 255;
+vec4 bg      = vec4(24, 39, 39, 255) / 255;
 
 bool ray_intersect(vec3 orig, vec3 dir, inout float d, inout vec3 n, vec3 pos, float radius) {
   vec3 L = (pos - orig);

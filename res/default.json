@@ -28,7 +28,7 @@
         {
           "name": "Path",
           "type": "file",
-          "value": "../shaders/default.comp"
+          "value": "../shaders/default-uniform.comp"
         }
       ],
       "label": "",
