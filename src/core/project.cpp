@@ -23,7 +23,7 @@ std::expected<ProjectInfo, LoadError> MakeSingleShaderProject(
     return std::unexpected(LoadError::FileRead);
   }
 
-  auto entry = node::registry::GetNodeEntry("ComputeShaderNode");
+  auto entry = node::registry::GetNodeEntry("base.compute");
   if (!entry) return std::unexpected(LoadError::FileRead);
 
   auto nodeInfo = entry->spec;
