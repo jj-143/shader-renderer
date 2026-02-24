@@ -239,7 +239,7 @@ void UI::HandleFocusViewport() {
 }
 
 void UI::PopGlobalStyles() {
-  ImGui::PopStyleColor(16);
+  ImGui::PopStyleColor(21);
   ImGui::PopStyleVar(1);
 }
 
@@ -268,6 +268,15 @@ void UI::PushGlobalStyles() {
   ImGui::PushStyleColor(ImGuiCol_TextSelectedBg, ITEM_HOVERED);
 
   ImGui::PushStyleColor(ImGuiCol_Separator, colors::SHADE_6);
+
+  // Resize triangle button on the bottom-right
+  ImGui::PushStyleColor(ImGuiCol_ResizeGrip, ui::colors::SHADE_4);
+  ImGui::PushStyleColor(ImGuiCol_ResizeGripActive, ui::colors::SHADE_2);
+  ImGui::PushStyleColor(ImGuiCol_ResizeGripHovered, ui::colors::SHADE_2);
+
+  // Window border for drag to resize
+  ImGui::PushStyleColor(ImGuiCol_SeparatorActive, ui::colors::SHADE_2);
+  ImGui::PushStyleColor(ImGuiCol_SeparatorHovered, ui::colors::SHADE_2);
 
   // Styles
   // Mostly for input widgets
