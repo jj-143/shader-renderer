@@ -10,6 +10,7 @@
 #include "file_renderer.h"
 #include "global.h"
 #include "logger.h"
+#include "render_preview.h"
 #include "task.h"
 
 namespace {
@@ -148,6 +149,8 @@ bool Render(bool animation) {
   auto& app = app::GetInstance();
   if (app.taskManager.HasTask()) return false;
 
+  app.ui.renderPreview.Focus();
+
   app.timeline.Pause();
   app.ui.InitRenderWindow();
 
@@ -249,6 +252,9 @@ void RenderTask(task::Task& task, bool animation) {
       writeErrors++;
     task.progress = (i + 1.f) / (nFrames);
   }
+
+  app.ui.renderPreview.SetData(fileRenderer.LastRender(), output.width,
+                               output.height);
 
   fileRenderer.renderer.Destroy();
   app.ui.DestroyRenderWindow();

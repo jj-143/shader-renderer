@@ -27,6 +27,9 @@ class FileRenderer {
  public:
   renderer::Renderer renderer;
 
+  /// Raw byte data for the last render. Free'd upon destruction.
+  GLubyte* LastRender();
+
   std::optional<std::vector<error::Error>> Setup(
       const FileRendererParams params, GLFWwindow& renderWindow);
 

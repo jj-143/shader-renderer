@@ -12,6 +12,7 @@
 #include "logger.h"
 #include "ops.h"
 #include "overlay.h"
+#include "render_preview.h"
 
 namespace {
 
@@ -49,6 +50,9 @@ bool UI::InitUI(const int width, const int height, const char* title) {
   auto& io = ImGui::GetIO();
   io.LogFilename = nullptr;
   io.IniFilename = nullptr;
+
+  renderPreview.Init();
+
   return true;
 }
 
@@ -505,6 +509,8 @@ void UI::RenderViewport() {
     // Same pos & size as Viewport
     overlay::error_log::Render(pos, TEXT_COLOR);
   }
+
+  renderPreview.Render(pos);
 
   ImGui::End();
 }

@@ -9,6 +9,7 @@
 
 #include "camera.h"
 #include "gl.h"
+#include "render_preview.h"
 
 class Camera;
 
@@ -75,6 +76,8 @@ class UI {
   std::optional<std::string> errorLog;
 
   GLuint* viewportTextureID;
+
+  overlay::RenderPreview renderPreview;
 
   bool InitUI(const int width, const int height, const char* title);
   void Terminate();

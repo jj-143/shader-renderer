@@ -17,6 +17,8 @@ void GetTextureData(GLubyte* data);
 
 namespace output {
 
+GLubyte* FileRenderer::LastRender() { return data.get(); }
+
 std::optional<std::vector<error::Error>> FileRenderer::Setup(
     const FileRendererParams params, GLFWwindow& renderWindow) {
   std::vector<error::Error> errors;
